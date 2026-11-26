@@ -1,4 +1,4 @@
-# M7 - Bobcoin, Bob Admin ve Bobalytics: harcamayı görün
+# M6 - Bobcoin, Bob Admin ve Bobalytics: harcamayı görün
 
 **Süre:** 15 dk | **Bob özelliği:** **Bobcoin** tüketimi, **Bob Admin** portalı, **Bobalytics**, `--max-cost`
 
@@ -14,7 +14,7 @@ Bu görev kod değil, **ölçüm ve karar** görevi.
 - `reports/bob-run.json`: `bob run --format json` çıktısı, geçerli JSON
 - Aynı iş farklı sınırla bir kez daha çalıştırıldı ve karşılaştırıldı
 - `reports/bobcoin-notes.md` (en az ~200 karakter): "Bobcoin" ifadesi, **gerçek rakamlar**, rakamların kaynağı (portal / Bobalytics / `stats`) ve bir `--max-cost` / `--max-turns` önerisi
-- `verify m7` PASS
+- `verify m6` PASS
 
 ## Adım 1 - Sınırlı bir iş çalıştırın ve ölçün
 
@@ -51,7 +51,7 @@ Gördüklerinizi `reports/bobcoin-notes.md` dosyasına yazın: gördüğünüz *
 Sonucu doğrulamak için aşağıdaki komutu kullanabilirsiniz:
 
 ```bash
-python3 verify/run.py m7
+python3 verify/run.py m6
 ```
 
 JSON dosyası boşsa `--format json` kullandığınızı ve çıktıyı dosyaya yönlendirdiğinizi kontrol edin.

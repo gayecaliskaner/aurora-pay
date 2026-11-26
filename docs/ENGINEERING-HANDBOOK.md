@@ -1,6 +1,6 @@
 # Aurora Bank - Mühendislik El Kitabı (Payments Takımı)
 
-**Sürüm:** 3.1 | Bu doküman `aurora-pay` reposundaki **her** değişiklik için bağlayıcıdır. PR incelemesinde ilk bakılan şey budur.
+**Sürüm:** 3.1 | Bu doküman `aurora-pay` reposundaki **her** değişiklik için bağlayıcıdır. Kod incelemesinde ilk bakılan şey budur.
 
 ## 1. Para
 
@@ -62,10 +62,3 @@ def _reset_store():
 - Docker imajları root olmayan kullanıcı ile çalışır; `ADD <url>` kullanılmaz; imaja gizli bilgi gömülmez.
 - Altyapı kodunda dışa açık (`0.0.0.0/0`) kural, herkese açık bucket ve şifresiz depolama yoktur.
 - Bağımlılıklar bilinen zafiyetli sürümlerde tutulmaz.
-
-## 6. Teslimat
-
-- Dal adı: `feature/<kısa-açıklama>` veya `fix/<kısa-açıklama>`.
-- Commit mesajı: ne yaptığını anlatan tek cümle, İngilizce.
-- PR `gh pr create` ile açılır ve [`PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md) doldurulur.
-- CI (`.github/workflows/ci.yml`) yeşil olmadan merge edilmez.

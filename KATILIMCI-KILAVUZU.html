@@ -131,8 +131,6 @@
     <div class="bar"><span id="bar"></span></div>
   </div>
   <a href="#hikaye">Hikâye</a>
-  <a href="#yolculuk">Tek sayfada yolculuk</a>
-  <a href="#program">Program (3 saat)</a>
   <a href="#onkosul">Ön koşullar</a>
   <div class="group">Görevler</div>
   <a href="#m0" data-m="0">0 · Onboarding ve ortam kurulumu</a>
@@ -140,10 +138,8 @@
   <a href="#m2" data-m="2">2 · SEV-2 alarmı</a>
   <a href="#m3" data-m="3">3 · QA standardı ve Custom Mode</a>
   <a href="#m4" data-m="4">4 · Test coverage</a>
-  <a href="#m5" data-m="5">5 · Pentest bulgularının kapatılması</a>
-  <a href="#m6" data-m="6">6 · Vendor SDK incelemesi ve PII koruması</a>
-  <a href="#m7" data-m="7">7 · Maliyet analizi ve bütçe önerisi</a>
-  <a href="#m8" data-m="8">8 · Pull Request ve CI</a>
+  <a href="#m5" data-m="5">5 · Vendor SDK incelemesi ve PII koruması</a>
+  <a href="#m6" data-m="6">6 · Maliyet analizi ve bütçe önerisi</a>
   <div class="group">Ek</div>
   <a href="#cep">Komutlar</a>
   <a href="#sorun">Sorun giderme</a>
@@ -162,13 +158,13 @@
 
 <!-- ======================= GİRİŞ ======================= -->
 <div class="hero">
-  <div class="kicker">Bobathon · 3 saat · 9 görev</div>
+  <div class="kicker">Bobathon · 3 saat · 7 görev</div>
   <h1>Aurora Pay: İlk Gün</h1>
   <p>Aurora Bank'ın Instant Pay ekibine bu sabah katıldınız. Masanız hazır, bilgisayarınız açık, yanınızda yeni bir iş arkadaşınız var: <strong>Bob</strong>.
-  Bu program boyunca ekibin dokuz isteğini yerine getireceksiniz. Her istek Bob'un farklı bir özelliğini tanıtır.</p>
+  Bu program boyunca ekibin yedi isteğini yerine getireceksiniz. Her istek Bob'un farklı bir özelliğini tanıtır.</p>
   <div class="stats">
-    <div class="stat"><b>9</b>görev</div>
-    <div class="stat"><b>180 dk</b>görev süresi</div>
+    <div class="stat"><b>7</b>görev</div>
+    <div class="stat"><b>145 dk</b>görev süresi</div>
     <div class="stat"><b>3 saat</b>toplam program</div>
   </div>
 </div>
@@ -176,7 +172,7 @@
 <section id="hikaye" class="story">
   <h2>Hikâye</h2>
   <p>Instant Pay, Aurora Bank'ın anlık para transferi ürünü ve canlıya çıkışa az kaldı. Masada birkaç iş bekliyor:
-  BDDK uyumu için transfer limitleri henüz yazılmadı, canlıda açık bir SEV-2 var, bilgi güvenliği pentest bulgularını gönderdi, CFO da Bob'un maliyetini soruyor.</p>
+  BDDK uyumu için transfer limitleri henüz yazılmadı, canlıda açık bir SEV-2 var, fraud ekibi bir tedarikçi SDK'sının güvenlik görüşünü bekliyor, CFO da Bob'un maliyetini soruyor.</p>
   <p>Ekip lideri size güveniyor. Durumu okuyacak, hedefi anlayacak ve Bob'a kendi cümlelerinizle yön vereceksiniz. Asıl önemli olan, Bob'un <strong>ne ürettiği</strong>.
   Bunu her görevin sonundaki <strong>Doğrulama</strong> adımı gösterir.</p>
 
@@ -186,110 +182,57 @@
     <br><br>Her komut kutusunun altında gri bir açıklama bulunur: <strong>Ne yapar?</strong> (komut ne çalıştırır), <strong>Neden?</strong> (bu adım neden gerekli), <strong>Beklenen çıktı</strong> (doğru çalıştığında ne görmelisiniz) ve <strong>Hata verirse</strong> (açılır liste: terminalde şu hata çıkarsa şunu yapın).
   </div>
 
-  <h3>Doğrulamayı okumak</h3>
-  <p>Her görevin sonunda sonucu doğrulamak için aşağıdaki komutu kullanabilirsiniz. <code>mN</code> yerine görev numarasını yazın (ör. <code>m1</code>):</p>
-<pre><code>{py} verify/run.py m1</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Doğrulayıcıyı (<code>verify/run.py</code>) başlatır. Seçtiğiniz görev için (burada <code>m1</code>) hazırlanmış otomatik testleri sırayla çalıştırır ve her kontrol için <code>[PASS]</code>, <code>[FAIL]</code> ya da <code>[SKIP]</code> yazar. Komuttaki <code>{py}</code>, üstteki işletim sistemi seçimine göre kendiliğinden <code>python3</code> (macOS/Linux) ya da <code>py</code> (Windows) olur; Kopyala düğmesi de bu hâliyle kopyalar.</p><p><strong>Neden?</strong> Bob &quot;tamam&quot; dese bile işin gerçekten çalıştığını sözle değil, koda bakan bir testle görmek için. Her görev bu komutla biter.</p><p><strong>Beklenen çıktı:</strong> Kontrollerin listesi ve en sonda bir özet satırı, örneğin <code>M0 Kurulum: PASS  7/7 kontrol</code>. Göreve başlamadan önce M1–M8 için FAIL görmeniz normaldir; henüz hiçbir şey yapmadınız.</p><details><summary>Hata verirse</summary><ul><li><strong><code>python3: command not found</code> / <code>'python3' is not recognized</code></strong> Windows'ta komut <code>py</code> ile başlamalıdır. Sayfanın üstündeki seçicide <strong>Windows</strong>'u seçin, komut kendiliğinden değişir. macOS/Linux'ta Python kurulu değildir: <a href="#onkosul">Ön koşullar</a> 1. adım.</li><li><strong><code>ModuleNotFoundError</code> / <code>No module named ...</code></strong> Kurulum eksik ya da yarım kalmış. Repo kökünde kurulumu yeniden çalıştırın (güvenlidir, var olanı yeniden kullanır), sonra komutu tekrarlayın:<pre><code>{py} setup.py</code></pre></li><li><strong><code>can't open file ... verify/run.py</code> / <code>No such file or directory</code></strong> Yanlış klasördesiniz. Klonladığınız klasörün içine girin (<code>cd &lt;repo-adi&gt;</code>); <code>setup.py</code> dosyasını görüyorsanız doğru yerdesiniz.</li><li><strong><code>[FAIL]</code></strong> Terminalin hata verdiği anlamına gelmez; &quot;bu kontrol henüz sağlanmadı&quot; demektir. Altındaki <code>-&gt;</code> satırı neyin eksik olduğunu söyler.</li></ul></details></div>
-  <p>Tüm görevleri tek seferde görmek için:</p>
-<pre><code>{py} verify/run.py all</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Dokuz görevin (M0–M8) doğrulayıcısını art arda çalıştırır.</p><p><strong>Neden?</strong> Genel durumu tek bakışta görmek ve toplam durumu ekip liderine göstermek için.</p><p><strong>Beklenen çıktı:</strong> Her görev için bir blok ve en sonda <code>=== OZET ===</code> altında görev başına bir satır: <code>PASS M0 Kurulum 7/7</code>, <code>FAIL M1 ... 0/35</code> gibi. Tamamı birkaç saniye sürer. Henüz yapmadığınız görevlerin FAIL görünmesi beklenir.</p><details><summary>Hata verirse</summary><ul><li><strong>Çok uzun sürüyor</strong> M4 ve M5 kontrolleri kod çalıştırdığı için daha yavaştır; bekleyin. Yalnızca üzerinde çalıştığınız görevi görmek için <code>verify/run.py m4</code> gibi tek görev numarası verin.</li><li><strong>Bir görev FAIL</strong> O görevi tek başına çalıştırıp <code>-&gt;</code> satırlarını okuyun; <code>all</code> çıktısı uzun olduğu için ayrıntı kolay kaybolur.</li></ul></details></div>
-  <ul>
-    <li><strong>PASS</strong>: geçti. <strong>FAIL</strong> satırının altındaki <code>-&gt;</code> satırı neyin eksik olduğunu söyler. Önce onu okuyun, cevap çoğunlukla oradadır.</li>
-    <li><strong>SKIP</strong>: manuel kontrol demek (ör. <code>gh</code> kurulu değilken PR). Ekip liderine gösterin; görev <code>PASS*</code> sayılır.</li>
-  </ul>
-
   <h3>Takılırsanız</h3>
   <p>Önce adımın altındaki <em>Hata verirse</em> listesine bakın, sonra <a href="#sorun">Sorun giderme</a> tablosuna. Yine de çözemezseniz ekip liderinizden yardım isteyin.</p>
-</section>
-
-<section id="yolculuk" class="story">
-  <h2>Tek sayfada yolculuk</h2>
-  <div class="flow">
-    <span>Ön koşullar</span><span class="arrow">→</span><span>0 · Onboarding</span><span class="arrow">→</span><span>1 · Limit servisi</span><span class="arrow">→</span><span>2 · SEV-2</span><span class="arrow">→</span><span>3 · QA Custom Mode</span><span class="arrow">→</span><span>4 · Test coverage</span><span class="arrow">→</span><span>5 · Pentest</span><span class="arrow">→</span><span>6 · Vendor SDK / PII</span><span class="arrow">→</span><span>7 · Maliyet analizi</span><span class="arrow">→</span><span>8 · Pull Request ve CI</span>
-  </div>
-  <table>
-    <thead><tr><th>Görev</th><th>Hikâye</th><th>Bob özelliği</th><th>Çıktı</th><th>Süre</th></tr></thead>
-    <tbody>
-      <tr><td><a href="#m0">0 · Onboarding ve ortam kurulumu</a></td><td>Repoyu kur, servisi ayağa kaldır, Bob'la tanış</td><td>Mod seçici, <code>@</code> bağlamı</td><td>Çalışan kurulum, <code>feature/</code> branch'i</td><td>20 dk</td></tr>
-      <tr><td><a href="#m1">1 · Limit servisi geliştirme</a></td><td>BDDK uyumu için transfer limiti, kod yok</td><td>Plan / Agent, todo list</td><td><code>services/limits</code></td><td>25 dk</td></tr>
-      <tr><td><a href="#m2">2 · SEV-2 alarmı</a></td><td>Müşterilerin parası iki kez düşüyor</td><td><strong>Bob Shell / CLI</strong></td><td>4 şikâyet kapalı</td><td>20 dk</td></tr>
-      <tr><td><a href="#m3">3 · QA standardı ve Custom Mode</a></td><td>Ekip standardını Bob'a kalıcı öğret</td><td><strong>Custom Mode + Rules + Skills</strong></td><td><code>.bob/</code> altında Mode, Rules, Skill</td><td>20 dk</td></tr>
-      <tr><td><a href="#m4">4 · Test coverage</a></td><td>Release gate: %85 coverage</td><td>M3'te kurduğunuz Custom Mode</td><td>≥ 25 test</td><td>25 dk</td></tr>
-      <tr><td><a href="#m5">5 · Pentest bulgularının kapatılması</a></td><td>Pentest bulguları canlıyı blokluyor</td><td><strong>Bob Findings</strong>, Fix with Bob</td><td>0 bulgu</td><td>20 dk</td></tr>
-      <tr><td><a href="#m6">6 · Vendor SDK incelemesi ve PII koruması</a></td><td>Şüpheli SDK, hassas müşteri verisi</td><td>Prompt injection, <code>.bobignore</code></td><td>Güvenlik görüşü, özet rapor</td><td>20 dk</td></tr>
-      <tr><td><a href="#m7">7 · Maliyet analizi ve bütçe önerisi</a></td><td>"Bu bize kaça mal oluyor?"</td><td><strong>Bobcoin, Bob Admin, Bobalytics</strong></td><td>Ölçüm notu</td><td>15 dk</td></tr>
-      <tr><td><a href="#m8">8 · Pull Request ve CI</a></td><td>Dal, commit, PR, yeşil CI</td><td>Bob ile Git iş akışı</td><td>Açık PR</td><td>15 dk</td></tr>
-    </tbody>
-  </table>
-  <p>Toplam görev süresi <strong>180 dk</strong>. Görevler büyük ölçüde bağımsızdır; iki istisna: <strong>M4</strong>, M3'te yazdığınız Custom Mode'u kullanır, <strong>M8</strong> önceki işlerin commit'lenmesini bekler.</p>
-</section>
-
-<section id="program" class="story">
-  <h2>Program (3 saat)</h2>
-  <table>
-    <thead><tr><th>Saat</th><th>İçerik</th><th>Süre</th></tr></thead>
-    <tbody>
-      <tr><td>13:00 – 13:15</td><td>Karşılama ve Kayıt</td><td>15 dk</td></tr>
-      <tr><td>13:15 – 13:30</td><td>Tanıtım ve Ortam Kurulumu (<a href="#m0">M0</a>)</td><td>15 dk</td></tr>
-      <tr><td>13:30 – 13:45</td><td>Enterprise Scaled AI: watsonx Ailesi</td><td>15 dk</td></tr>
-      <tr><td>13:45 – 13:50</td><td>Uygulamalı Bobathon: Aurora Pay Case Tanıtımı</td><td>5 dk</td></tr>
-      <tr><td>13:50 – 14:15</td><td>Aurora Pay Case: Adım 1–3 (<a href="#m1">M1</a>, <a href="#m2">M2</a>, <a href="#m3">M3</a>)</td><td>25 dk</td></tr>
-      <tr><td>14:15 – 14:30</td><td>DevSecOps Tanıtımı ve Demo</td><td>15 dk</td></tr>
-      <tr><td>14:30 – 14:50</td><td>Aurora Pay Case: Adım 4–5 (<a href="#m4">M4</a>, <a href="#m5">M5</a>)</td><td>20 dk</td></tr>
-      <tr><td>14:50 – 15:00</td><td>Mola</td><td>10 dk</td></tr>
-      <tr><td>15:00 – 15:30</td><td>Aurora Pay Case: Adım 6–8 (<a href="#m6">M6</a>, <a href="#m7">M7</a>, <a href="#m8">M8</a>)</td><td>30 dk</td></tr>
-      <tr><td>15:30 – 15:45</td><td>IBM Bob On-Prem Tanıtımı ve Demo</td><td>15 dk</td></tr>
-      <tr><td>15:45 – 16:00</td><td>Soru &amp; Cevap</td><td>15 dk</td></tr>
-    </tbody>
-  </table>
-
 </section>
 
 <section id="onkosul" class="story">
   <h2>Ön koşullar</h2>
   <p>Programdan <strong>önce</strong> tamamlayın.</p>
 
-  <div class="on-win"><h3>1. Python 3.12 (zorunlu)</h3>
-  <p>Windows'ta Semgrep yalnızca Python 3.12 ile kurulabildiği için 3.12 kurmak <strong>zorunludur</strong>; başka bir sürüm kullanmayın. Sürümü kontrol edin:</p></div>
-  <div class="on-unix"><h3>1. Python 3.11 veya üzeri</h3>
-  <p>Kurulum betiği <strong>Python 3.11 veya üzerini</strong> ister; 3.12 şart değildir. Sürümü kontrol edin:</p></div>
+  <h3>1. TechZone ortamına bağlanın</h3>
+  <p>Bobathon boyunca kullanacağınız ortam <strong>IBM TechZone</strong> üzerinde sizin için hazırlandı. Programdan önce bu ortama bağlanıp erişiminizi doğrulayın. Bağlantı bilgilerini ve rezervasyon adresini eğitmenden alabilirsiniz.</p>
+  <div class="box"><strong>Bobcoin havuzuna erişim: eğitmenle birlikte</strong>Bob'u kullanabilmeniz için Bobcoin havuzuna erişiminizin tanımlanmış olması gerekir. Bu adımı tek başınıza uğraşmadan, <strong>eğitmeninizle birlikte</strong> hallediyoruz: eğitmeniz erişim bilgilerinizi sizinle birlikte kontrol eder ve havuza bağlanmanızı sağlar. Takıldığınız her noktada çekinmeden eğitmene danışın; bu, programa rahat başlamanız için ayrılmış bir ön hazırlıktır.</div>
+
+  <h3>2. Python 3.11 veya üzeri</h3>
+  <p>Kurulum betiği <strong>Python 3.11 veya üzerini</strong> ister. Sürümü kontrol edin:</p>
 <pre><code>{py} --version</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Kurulu Python'un sürümünü yazdırır.</p><p><strong>Neden?</strong> Kurulum betiği, doğrulayıcı ve Semgrep <strong>Python 3.12</strong> ile çalışacak şekilde hazırlandı. Windows'ta başka sürümlerde Semgrep kurulumu başarısız olur. Windows'ta komut <code>py -3.12</code> olarak yazılır; böylece özellikle 3.12 seçilir.</p><p><strong>Beklenen çıktı:</strong> <code>Python 3.12.x</code>. Başka bir sürüm görüyorsanız aşağıdaki kurulum komutunu çalıştırın.</p><details><summary>Hata verirse</summary><ul><li><strong><code>command not found</code> / <code>'py' is not recognized</code></strong> Python kurulu değil ya da terminal bunu henüz bilmiyor. Aşağıdaki kurulum komutunu çalıştırın, sonra <strong>terminali kapatıp yeniden açın</strong>.</li><li><strong>Windows'ta Microsoft Store açılıyor</strong> Boş bir &quot;python&quot; kısayolu devreye giriyor. Gerçek Python'u aşağıdaki <code>winget</code> komutuyla ya da python.org'dan kurun ve komutu <code>py --version</code> olarak çalıştırın.</li><li><strong>Sürüm 3.12 değil (ör. 3.10, 3.11 ya da 3.13)</strong> Aşağıdaki komutla 3.12'yi kurun. Eski sürümün silinmesi gerekmez ama <code>{py} --version</code> <code>3.12.x</code> göstermelidir.</li></ul></details></div>
-  <div class="on-win"><p>Kurulu değilse ya da sürüm 3.12 değilse:</p></div>
-  <div class="on-unix"><p>Kurulu değilse ya da sürüm 3.11'den eskiyse:</p></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Kurulu Python'un sürümünü yazdırır.</p><p><strong>Neden?</strong> Kurulum betiği ve doğrulayıcı <strong>Python 3.11 veya üzeri</strong> ile çalışacak şekilde hazırlandı.</p><p><strong>Beklenen çıktı:</strong> <code>Python 3.11.x</code> ya da daha yeni bir sürüm (ör. <code>Python 3.12.x</code>). Daha eski bir sürüm görüyorsanız aşağıdaki kurulum komutunu çalıştırın.</p><details><summary>Hata verirse</summary><ul><li><strong><code>command not found</code> / <code>'py' is not recognized</code></strong> Python kurulu değil ya da terminal bunu henüz bilmiyor. Aşağıdaki kurulum komutunu çalıştırın, sonra <strong>terminali kapatıp yeniden açın</strong>.</li><li><strong>Windows'ta Microsoft Store açılıyor</strong> Boş bir &quot;python&quot; kısayolu devreye giriyor. Gerçek Python'u aşağıdaki <code>winget</code> komutuyla ya da python.org'dan kurun ve komutu <code>py --version</code> olarak çalıştırın.</li><li><strong>Sürüm 3.11'den eski (ör. 3.9 ya da 3.10)</strong> Aşağıdaki komutla 3.12'yi kurun. Eski sürümün silinmesi gerekmez ama <code>{py} --version</code> <code>3.11</code> veya daha yeni bir sürüm göstermelidir.</li></ul></details></div>
+  <p>Kurulu değilse ya da sürüm 3.11'den eskiyse:</p>
   <div class="on-win"><pre><code>winget install --id Python.Python.3.12 -e</code></pre></div>
   <div class="on-mac"><pre><code>brew install python@3.12</code></pre></div>
   <div class="on-linux"><pre><code>sudo apt install python3 python3-venv python3-pip</code></pre></div>
 <div class="explain"><p><strong>Ne yapar?</strong> Python 3.12'yi paket yöneticisiyle kurar. <code>winget</code> Windows'un, <code>brew</code> macOS'ta Homebrew'un, <code>apt</code> Debian/Ubuntu'nun paket yöneticisidir. Linux komutundaki <code>python3-venv</code> venv (virtual environment) bileşenidir; <code>setup.py</code> bunu kullanır.</p><p><strong>Neden?</strong> Python'u elle indirip kurmak yerine tek satırda, doğru sürümle ve PATH ayarıyla kurmak için.</p><p><strong>Beklenen çıktı:</strong> İndirme ve kurulum ilerleme satırları; sonunda hatasız dönüş. Ardından yeni bir terminalde <code>{py} --version</code> komutuyla kontrol edin.</p><details><summary>Hata verirse</summary><ul><li><strong>Windows: <code>winget : The term 'winget' is not recognized</code></strong> Eski Windows 10'da App Installer eksiktir. Microsoft Store'dan <em>App Installer</em>'ı güncelleyin ya da python.org/downloads adresinden yükleyiciyi indirin; kurarken <strong>Add python.exe to PATH</strong> kutusunu işaretleyin.</li><li><strong>macOS: <code>brew: command not found</code></strong> Homebrew kurulu değil. brew.sh adresindeki kurulum komutunu çalıştırın ya da python.org'dan macOS paketini indirin.</li><li><strong>Linux: <code>Permission denied</code> / <code>are you root?</code></strong> Komutun başında <code>sudo</code> olmalı. Yönetici yetkiniz yoksa BT destek ekibinden yardım isteyin.</li><li><strong>Kurulum bitti ama eski sürüm görünüyor</strong> Terminal PATH'i yalnızca açılışta okur. Terminali kapatıp yeniden açın. Linux'ta <code>python3 --version</code> ile de bakın.</li></ul></details></div>
 
-  <h3>2. git</h3>
+  <h3>3. git</h3>
 <pre><code>git --version</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Kurulu git'in sürümünü yazdırır.</p><p><strong>Neden?</strong> Repoyu klonlamak, dal açmak, commit ve push yapmak için git gerekir.</p><p><strong>Beklenen çıktı:</strong> <code>git version 2.x.y</code> gibi bir satır.</p><details><summary>Hata verirse</summary><ul><li><strong><code>command not found</code> / <code>'git' is not recognized</code></strong> Git kurulu değil. Hemen altındaki kurulum komutunu çalıştırın, sonra yeni bir terminal açın.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Kurulu git'in sürümünü yazdırır.</p><p><strong>Neden?</strong> Repoyu klonlamak için git gerekir.</p><p><strong>Beklenen çıktı:</strong> <code>git version 2.x.y</code> gibi bir satır.</p><details><summary>Hata verirse</summary><ul><li><strong><code>command not found</code> / <code>'git' is not recognized</code></strong> Git kurulu değil. Hemen altındaki kurulum komutunu çalıştırın, sonra yeni bir terminal açın.</li></ul></details></div>
   <div class="on-win"><pre><code>winget install --id Git.Git -e</code></pre></div>
   <div class="on-mac"><pre><code>brew install git</code></pre></div>
   <div class="on-linux"><pre><code>sudo apt install git</code></pre></div>
 <div class="explain"><p><strong>Ne yapar?</strong> Git'i kurar (<code>winget</code>: Windows, <code>brew</code>: macOS, <code>apt</code>: Linux).</p><p><strong>Neden?</strong> Yukarıdaki sürüm komutu hata verdiyse kurmak için.</p><p><strong>Beklenen çıktı:</strong> Kurulum ilerleme satırları. Bittiğinde yeni terminalde <code>git --version</code> bir sürüm yazdırmalı.</p><details><summary>Hata verirse</summary><ul><li><strong><code>winget</code> / <code>brew</code> / <code>sudo</code> hataları</strong> Python kurulumundaki aynı hatalardır; yukarıdaki &quot;Hata verirse&quot; kutusundaki çözümler burada da geçerlidir.</li></ul></details></div>
 
-  <h3>3. Bob IDE</h3>
+  <h3>4. Bob IDE</h3>
   <p>Bob IDE kurulu ve giriş yapılmış olmalı. İndirme bağlantısı platformunuza uygun paketi seçer; yine de indirme sayfasındaki platform seçimini kontrol edin.</p>
 
-  <h3>4. Bob Shell</h3>
+  <h3>5. Bob Shell</h3>
   <p>Kurulum komutu işletim sisteminize göre değişir:</p>
   <div class="on-mac"><pre><code>curl -fsSL https://bob.ibm.com/download/bobshell.sh | sudo bash</code></pre></div>
   <div class="on-linux"><pre><code>curl -fsSL https://bob.ibm.com/download/bobshell.sh | bash</code></pre></div>
   <div class="on-win"><pre><code>powershell -ep Bypass "iwr https://bob.ibm.com/download/bobshell.ps1 -OutFile $env:TMP\bob.ps1; &amp;$env:TMP\bob.ps1"</code></pre></div>
-<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell kurulum betiğini indirip çalıştırır. macOS/Linux'ta <code>curl</code> betiği indirir ve doğrudan <code>bash</code>'e verir; macOS komutundaki <code>sudo</code> betiği yönetici yetkisiyle çalıştırır ve parolanızı ister (yazarken ekranda görünmez). Windows'ta PowerShell betiği geçici klasöre (<code>$env:TMP</code>) indirir ve çalıştırır; <code>-ep Bypass</code> yalnızca bu çalıştırma için betik çalıştırma kısıtını atlar.</p><p><strong>Neden?</strong> Terminalde <code>bob</code> komutunu kurar. M2 ve M7 doğrudan terminaldeki Bob'la yapılır; bu komut olmadan o görevler yapılamaz.</p><p><strong>Beklenen çıktı:</strong> İndirme ve kurulum satırları, sonunda kurulumun bittiğini söyleyen bir mesaj. Komut bittikten sonra <code>bob --version</code> ile kontrol edeceksiniz.</p><details><summary>Hata verirse</summary><ul><li><strong>macOS/Linux: <code>curl: command not found</code></strong> Önce <code>curl</code> kurun (Debian/Ubuntu: <code>sudo apt install curl</code>), sonra komutu tekrarlayın.</li><li><strong>Windows: <code>running scripts is disabled</code> / execution policy</strong> Komutun <strong>tamamını</strong>, <code>-ep Bypass</code> dahil, yeni bir PowerShell penceresine yapıştırdığınızdan emin olun. Kurum politikası yine engelliyorsa aşağıdaki npm alternatifini kullanın.</li><li><strong><code>Could not resolve host</code> / SSL / zaman aşımı</strong> Ağ ya da kurumsal proxy sorunu. VPN'i kapatıp açmayı ya da farklı bir ağı deneyin; olmazsa npm alternatifini kullanın.</li><li><strong>Kurulum bitti ama <code>bob</code> bulunamıyor</strong> Terminali kapatıp yeniden açın. Ayrıntı: aşağıdaki <code>bob --version</code> açıklaması.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell kurulum betiğini indirip çalıştırır. macOS/Linux'ta <code>curl</code> betiği indirir ve doğrudan <code>bash</code>'e verir; macOS komutundaki <code>sudo</code> betiği yönetici yetkisiyle çalıştırır ve parolanızı ister (yazarken ekranda görünmez). Windows'ta PowerShell betiği geçici klasöre (<code>$env:TMP</code>) indirir ve çalıştırır; <code>-ep Bypass</code> yalnızca bu çalıştırma için betik çalıştırma kısıtını atlar.</p><p><strong>Neden?</strong> Terminalde <code>bob</code> komutunu kurar. M2 ve M6 doğrudan terminaldeki Bob'la yapılır; bu komut olmadan o görevler yapılamaz.</p><p><strong>Beklenen çıktı:</strong> İndirme ve kurulum satırları, sonunda kurulumun bittiğini söyleyen bir mesaj. Komut bittikten sonra <code>bob --version</code> ile kontrol edeceksiniz.</p><details><summary>Hata verirse</summary><ul><li><strong>macOS/Linux: <code>curl: command not found</code></strong> Önce <code>curl</code> kurun (Debian/Ubuntu: <code>sudo apt install curl</code>), sonra komutu tekrarlayın.</li><li><strong>Windows: <code>running scripts is disabled</code> / execution policy</strong> Komutun <strong>tamamını</strong>, <code>-ep Bypass</code> dahil, yeni bir PowerShell penceresine yapıştırdığınızdan emin olun. Kurum politikası yine engelliyorsa aşağıdaki npm alternatifini kullanın.</li><li><strong><code>Could not resolve host</code> / SSL / zaman aşımı</strong> Ağ ya da kurumsal proxy sorunu. VPN'i kapatıp açmayı ya da farklı bir ağı deneyin; olmazsa npm alternatifini kullanın.</li><li><strong>Kurulum bitti ama <code>bob</code> bulunamıyor</strong> Terminali kapatıp yeniden açın. Ayrıntı: aşağıdaki <code>bob --version</code> açıklaması.</li></ul></details></div>
   <p>Alternatif (Node.js varsa):</p>
 <pre><code>npm install --registry=https://registry.npmjs.org/ --allow-scripts=@officecli/officecli -g @ibm/bob</code></pre>
 <div class="explain"><p><strong>Ne yapar?</strong> Bob Shell'i Node.js'in paket yöneticisi npm ile bilgisayar genelinde (<code>-g</code>) kurar. <code>--registry</code> paketin resmî npm sunucusundan alınmasını sağlar; <code>--allow-scripts=...</code> bu pakete ait kurulum betiğinin çalışmasına izin verir.</p><p><strong>Neden?</strong> Yukarıdaki kurulum betiği çalışmadıysa (ör. betik çalıştırma engelliyse) ya da Node.js zaten kuruluysa ikinci bir yol olarak.</p><p><strong>Beklenen çıktı:</strong> <code>added N packages</code> benzeri bir satır; hata mesajı olmamalı.</p><details><summary>Hata verirse</summary><ul><li><strong><code>npm: command not found</code></strong> Node.js kurulu değil. nodejs.org adresinden LTS sürümünü kurun, yeni terminal açıp komutu tekrarlayın.</li><li><strong><code>EACCES: permission denied</code> (macOS/Linux)</strong> npm'in genel klasörüne yazma izniniz yok. Bu komutu <code>sudo</code> ile çalıştırmak yerine yukarıdaki betikle kurulumu tercih edin; olmuyorsa ekip liderine danışın.</li><li><strong><code>ENOTFOUND</code> / <code>ETIMEDOUT</code></strong> Ağ ya da proxy sorunu; başka bir ağı deneyin.</li><li><strong><code>unknown option</code> / <code>--allow-scripts</code> tanınmıyor</strong> npm sürümünüz eski. Node.js'i güncelleyin ve komutu tekrarlayın.</li></ul></details></div>
   <p>Kurulumu doğrulayın. Yeni bir terminal açmanız gerekebilir:</p>
 <pre><code>bob --version</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell'in kurulu olduğunu ve terminalin <code>bob</code> komutunu bulabildiğini sürüm yazdırarak gösterir.</p><p><strong>Neden?</strong> M2 ve M7'de terminalden <code>bob</code> çalıştıracaksınız; sorun varsa o gün değil şimdi çıkması için.</p><p><strong>Beklenen çıktı:</strong> Bir sürüm numarası.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code> / <code>'bob' is not recognized</code></strong> Önce <strong>yeni bir terminal</strong> açın; PATH değişikliği yalnızca yeni terminallerde görünür. Hâlâ yoksa kurulum çıktısındaki hata mesajına bakın ya da diğer kurulum yöntemini deneyin.</li><li><strong>Windows: <code>bob.ps1 cannot be loaded because running scripts is disabled</code></strong> PowerShell betik çalıştırmayı engelliyor. Bir kez şunu çalıştırıp yeni terminal açın:<pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre></li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell'in kurulu olduğunu ve terminalin <code>bob</code> komutunu bulabildiğini sürüm yazdırarak gösterir.</p><p><strong>Neden?</strong> M2 ve M6'da terminalden <code>bob</code> çalıştıracaksınız; sorun varsa o gün değil şimdi çıkması için.</p><p><strong>Beklenen çıktı:</strong> Bir sürüm numarası.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code> / <code>'bob' is not recognized</code></strong> Önce <strong>yeni bir terminal</strong> açın; PATH değişikliği yalnızca yeni terminallerde görünür. Hâlâ yoksa kurulum çıktısındaki hata mesajına bakın ya da diğer kurulum yöntemini deneyin.</li><li><strong>Windows: <code>bob.ps1 cannot be loaded because running scripts is disabled</code></strong> PowerShell betik çalıştırmayı engelliyor. Bir kez şunu çalıştırıp yeni terminal açın:<pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre></li></ul></details></div>
 
-  <h3>5. <code>BOB_API_KEY</code></h3>
-  <p>Bob Shell (Görev 2 ve Görev 7) bir API key ister. Key'i şuradan alın: <a href="https://bob.ibm.com/admin/subscription">https://bob.ibm.com/admin/subscription</a></p>
+  <h3>6. BOB_API_KEY</h3>
+  <p>Bob Shell (Görev 2 ve Görev 6) bir API key ister. Key'i şuradan alın: <a href="https://bob.ibm.com/admin/subscription">https://bob.ibm.com/admin/subscription</a></p>
   <ol>
     <li>Adresi açıp IBM hesabınızla giriş yapın.</li>
+    <li><strong>Bugün için ayrılmış Bobcoin havuzuna bağlı olduğunuzu kontrol edin.</strong> Havuz görünmüyorsa ya da emin değilseniz anahtar oluşturmadan önce eğitmeninize haber verin; birlikte bakarız.</li>
     <li>Subscription sayfasındaki API key bölümünde yeni bir key oluşturun.</li>
     <li><strong>Scope</strong> olarak <strong>Inference</strong> seçin. "General" scope'lu bir key kullanırsanız komutlara ayrıca <code>--team-id</code> eklemeniz gerekir.</li>
     <li>Key değerini hemen kopyalayıp güvenli bir yere kaydedin. Key oluşturulduktan sonra <strong>bir daha gösterilmez</strong>; kimseyle paylaşmayın.</li>
@@ -304,31 +247,14 @@
   <div class="on-linux"><pre><code>echo 'export BOB_API_KEY="&lt;anahtarınız&gt;"' &gt;&gt; ~/.bashrc</code></pre><p>Ardından terminali kapatıp yeniden açın.</p></div>
 <div class="explain"><p><strong>Ne yapar?</strong> Anahtarı <strong>kalıcı</strong> yapar. Windows'ta kullanıcı düzeyinde ortam değişkeni olarak kaydeder. macOS'ta <code>~/.zshrc</code>, Linux'ta <code>~/.bashrc</code> dosyasının sonuna <code>export</code> satırını ekler; <code>&gt;&gt;</code> &quot;sona ekle&quot; demektir, dosyanın var olan içeriğini silmez.</p><p><strong>Neden?</strong> Her yeni terminalde anahtarı yeniden yazmamak için.</p><p><strong>Beklenen çıktı:</strong> Komut sessiz biter. Terminali kapatıp yeniden açın, sonra Görev 0, Adım 1'deki komutla <code>BOB_API_KEY tanımlı</code> yazısını görün.</p><details><summary>Hata verirse</summary><ul><li><strong>Anahtar yeni terminalde de yok</strong> Kapattığınız terminal yerine <strong>yeni açılan</strong> terminalde bakın. Mevcut terminal eski ortamı tutmaya devam eder.</li><li><strong>macOS: <code>zsh</code> yerine <code>bash</code> kullanıyorum</strong> <code>echo $SHELL</code> komutuna bakın. <code>/bin/bash</code> görüyorsanız komuttaki <code>~/.zshrc</code> yerine <code>~/.bash_profile</code> yazın.</li><li><strong>Anahtarı değiştirmem gerekiyor</strong> Dosyayı bir editörle açıp eski <code>BOB_API_KEY</code> satırını silin ya da yenisini altına ekleyin; en alttaki geçerli olur. Windows'ta komutu yeni değerle tekrar çalıştırmanız yeterlidir.</li></ul></details></div>
 
-  <h3>6. GitHub</h3>
-  <ul>
-    <li>Bob IDE'de GitHub oturumunuz açık olmalı (hesap simgesi → GitHub ile oturum aç).</li>
-    <li>GitHub CLI (<code>gh</code>) kurulu ve oturum açık olmalı:</li>
-  </ul>
-  <div class="on-win"><pre><code>winget install --id GitHub.cli</code></pre></div>
-  <div class="on-mac"><pre><code>brew install gh</code></pre></div>
-  <div class="on-linux"><p>Kurulum için <a href="https://github.com/cli/cli#installation">github.com/cli/cli#installation</a> sayfasındaki dağıtımınıza uygun yönergeyi izleyin.</p></div>
-<div class="explain"><p><strong>Ne yapar?</strong> GitHub CLI'ı (<code>gh</code>) kurar: <code>winget</code> Windows'ta, <code>brew</code> macOS'ta. Linux için yukarıdaki bağlantı dağıtımınıza uygun yönergeyi verir.</p><p><strong>Neden?</strong> M8'de Pull Request açmak ve CI sonucunu terminalden izlemek için.</p><p><strong>Beklenen çıktı:</strong> Kurulum ilerleme satırları. Ardından yeni terminalde <code>gh --version</code> bir sürüm yazdırır.</p><details><summary>Hata verirse</summary><ul><li><strong><code>winget</code> / <code>brew</code> bulunamadı</strong> Python kurulumundaki aynı çözümler geçerlidir (yukarıdaki &quot;Hata verirse&quot; kutusu).</li><li><strong>Kurulum sonrası <code>gh: command not found</code></strong> Terminali kapatıp yeniden açın.</li></ul></details></div>
-<pre><code>gh auth login</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> GitHub hesabınızla oturum açar ve <code>gh</code>'ın sizin adınıza işlem yapmasını yetkilendirir. Sırayla sorar: <em>GitHub.com</em>, <em>HTTPS</em> ve giriş yöntemi olarak <em>Login with a web browser</em> seçin. Ekranda 8 haneli bir kod görünür; açılan GitHub sayfasına yapıştırıp onaylayın.</p><p><strong>Neden?</strong> Push, PR açma ve CI sorgulama GitHub'da kim olduğunuzu bilmeyi gerektirir. Oturum açmadan M8'in PR ve CI kontrolleri çalışmaz.</p><p><strong>Beklenen çıktı:</strong> Son satırlarda <code>Logged in as &lt;kullanıcı-adınız&gt;</code> benzeri bir onay.</p><details><summary>Hata verirse</summary><ul><li><strong><code>gh: command not found</code></strong> Önceki kurulum komutunu çalıştırıp yeni terminal açın.</li><li><strong>Tarayıcı açılmadı</strong> Terminaldeki adresi elle tarayıcıya yapıştırın ve kodu girin.</li><li><strong>Kurumsal hesap, organizasyon onayı isteniyor</strong> Organizasyonun SSO onayı gerekebilir; ekip liderinizden yardım isteyin. Kişisel hesabınızı kullanmak en kolay yoldur.</li></ul></details></div>
-<pre><code>gh auth status</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Oturumun açık olup olmadığını ve hangi hesabın kullanıldığını gösterir.</p><p><strong>Neden?</strong> <code>gh auth login</code>'in gerçekten başarılı olduğunu görmek için.</p><p><strong>Beklenen çıktı:</strong> <code>Logged in to github.com account &lt;kullanıcı-adınız&gt;</code>.</p><details><summary>Hata verirse</summary><ul><li><strong><code>You are not logged into any GitHub hosts</code></strong> Oturum açık değil; <code>gh auth login</code> komutunu tekrarlayın.</li></ul></details></div>
-  <ul>
-    <li>Kendi kopya reponuzda <strong>GitHub Actions etkin</strong> olmalı: repo sayfasında <em>Actions</em> sekmesini açın; workflow'lar devre dışıysa etkinleştirin. M8'deki CI buna bağlıdır.</li>
-  </ul>
-
   <ul class="check">
-    <li><label><input type="checkbox"><span>Python (Windows'ta 3.12, macOS/Linux'ta 3.11 veya üzeri) ve git kurulu</span></label></li>
-    <li><label><input type="checkbox"><span>Bob IDE kurulu ve giriş yapılmış; GitHub oturumu açık</span></label></li>
+    <li><label><input type="checkbox"><span>TechZone ortamına bağlandım ve Bobcoin havuzu erişimini eğitmenimle birlikte tamamladım</span></label></li>
+    <li><label><input type="checkbox"><span>Python (3.11 veya üzeri) ve git kurulu</span></label></li>
+    <li><label><input type="checkbox"><span>Bob IDE kurulu ve giriş yapılmış</span></label></li>
     <li><label><input type="checkbox"><span>Bob Shell kurulu: <code>bob --version</code> çalışıyor</span></label></li>
+    <li><label><input type="checkbox"><span>Bugün için ayrılmış Bobcoin havuzuna bağlı olduğumu <code>bob.ibm.com/admin/subscription</code> sayfasında kontrol ettim</span></label></li>
     <li><label><input type="checkbox"><span><code>BOB_API_KEY</code> tanımlı (scope: Inference)</span></label></li>
-    <li><label><input type="checkbox"><span><code>gh auth login</code> tamam; GitHub Actions etkin</span></label></li>
-    <li><label><input type="checkbox"><span>M5 için: DevSecOps lisansınız varsa Findings paneli çalışır, yoksa <code>scan.py</code> aynı bulguları gösterir</span></label></li>
-    <li><label><input type="checkbox"><span>M7 için: <code>bob.ibm.com/admin</code> yetkiniz yoksa ekip lideri ekranını paylaşır</span></label></li>
+    <li><label><input type="checkbox"><span>M6 için: <code>bob.ibm.com/admin</code> yetkiniz yoksa ekip lideri ekranını paylaşır</span></label></li>
   </ul>
 </section>
 
@@ -342,7 +268,7 @@
     <div class="avatar">EL</div>
     <div class="bubble">
       <div class="who">Ekip Lideri</div>
-      <p>Hoş geldin! Önce ortamını hazırlayalım: Instant Pay ekibinin reposundan <strong>kendi hesabında</strong> bir kopya aç, klonla, kurulumu çalıştır.</p>
+      <p>Hoş geldin! Önce ortamını hazırlayalım: Instant Pay ekibinin reposunu bilgisayarına <strong>klonla</strong>, kurulumu çalıştır.</p>
       <p>Sonra servisi ayağa kaldırıp ne yaptığına bak ve Bob'a "bu proje ne?" diye sor. <strong>Aynı soruyu iki farklı modda</strong> sor, farkı not al. Bob <code>services/core</code> içinde kaç endpoint olduğunu söylerse kodda kendin say. Bob'a güveniriz ama doğrularız.</p>
     </div>
   </div>
@@ -355,33 +281,32 @@
 <pre><code>bob --version</code></pre>
     <div class="on-unix"><pre><code>echo "${BOB_API_KEY:+BOB_API_KEY tanımlı}"</code></pre></div>
     <div class="on-win"><pre><code>if ($env:BOB_API_KEY) { "BOB_API_KEY tanımlı" }</code></pre></div>
-<div class="explain"><p><strong>Ne yapar?</strong> Dört kısa kontrol: Python, git ve Bob Shell'in sürümünü yazdırır; <code>BOB_API_KEY</code>'in tanımlı olup olmadığını yalnızca &quot;tanımlı&quot; yazarak gösterir (anahtarın kendisini ekrana basmaz).</p><p><strong>Neden?</strong> Programın ortasında &quot;komut bulunamadı&quot; ile vakit kaybetmemek için. Sonraki tüm adımlar bu dört şeye dayanır.</p><p><strong>Beklenen çıktı:</strong> Üç sürüm satırı (ör. <code>Python 3.12.x</code>, <code>git version 2.x</code>, Bob sürümü) ve bir <code>BOB_API_KEY tanımlı</code> satırı.</p><details><summary>Hata verirse</summary><ul><li><strong><code>BOB_API_KEY tanımlı</code> satırı hiç çıkmadı</strong> Anahtar bu terminalde tanımlı değil. <a href="#onkosul">Ön koşullar</a> 5. adımı uygulayın ve yeni terminalde yeniden deneyin.</li><li><strong>Bir komut bulunamadı</strong> İlgili <a href="#onkosul">Ön koşullar</a> adımını uygulayın ve kurulumdan sonra <strong>yeni bir terminal</strong> açın.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Dört kısa kontrol: Python, git ve Bob Shell'in sürümünü yazdırır; <code>BOB_API_KEY</code>'in tanımlı olup olmadığını yalnızca &quot;tanımlı&quot; yazarak gösterir (anahtarın kendisini ekrana basmaz).</p><p><strong>Neden?</strong> Programın ortasında &quot;komut bulunamadı&quot; ile vakit kaybetmemek için. Sonraki tüm adımlar bu dört şeye dayanır.</p><p><strong>Beklenen çıktı:</strong> Üç sürüm satırı (ör. <code>Python 3.12.x</code>, <code>git version 2.x</code>, Bob sürümü) ve bir <code>BOB_API_KEY tanımlı</code> satırı.</p><details><summary>Hata verirse</summary><ul><li><strong><code>BOB_API_KEY tanımlı</code> satırı hiç çıkmadı</strong> Anahtar bu terminalde tanımlı değil. <a href="#onkosul">Ön koşullar</a> 6. adımı uygulayın ve yeni terminalde yeniden deneyin.</li><li><strong>Bir komut bulunamadı</strong> İlgili <a href="#onkosul">Ön koşullar</a> adımını uygulayın ve kurulumdan sonra <strong>yeni bir terminal</strong> açın.</li></ul></details></div>
     <p>Eksik bir şey varsa <a href="#onkosul">Ön koşullar</a> bölümüne dönün.</p>
 
-    <h3>Adım 2 · Kendi kopyanı oluştur ve klonla</h3>
+    <h3>Adım 2 · Repoyu klonla</h3>
     <ol>
-      <li>GitHub'da ekibin Instant Pay repo sayfasında <strong>Use this template → Create a new repository</strong> ile <strong>kendi hesabınızda</strong> bir kopya oluşturun.</li>
-      <li>Bob IDE'de komut paletini açıp (<code>Ctrl/Cmd + Shift + P</code>) <strong>Git: Clone</strong> yazın, <strong>Clone Git Repository</strong> → <strong>Clone from GitHub</strong> (veya <em>Clone from URL</em>) seçin, kendi kopyanızı seçin ve klasörü belirleyin.</li>
+      <li>Ekip liderinin paylaştığı Instant Pay repo adresini alın.</li>
+      <li>Bob IDE'de komut paletini açıp (<code>Ctrl/Cmd + Shift + P</code>) <strong>Git: Clone</strong> yazın, <strong>Clone Git Repository</strong> → <em>Clone from URL</em> seçin, repo adresini yapıştırın ve klasörü belirleyin.</li>
       <li>Klasör açılırken <strong>"Yes, I trust the authors"</strong> (Trust) seçeneğini onaylayın. Onaylamazsanız Restricted Mode açık kalır ve Bob'un araçları kısıtlanır.</li>
     </ol>
-    <div class="box warn"><strong>Boş klasör açmayın, doğrudan klonlayın</strong>Boş bir klasör açıp içine dosya kopyalamak yerine repoyu klonlayın; aksi hâlde <code>origin</code> olmaz ve M8'de takılırsınız. Klonladığınız repo ekibin ana reposu değil, <em>sizin hesabınızdaki</em> kopya olmalı.</div>
+    <div class="box warn"><strong>Boş klasör açmayın, doğrudan klonlayın</strong>Boş bir klasör açıp içine dosya kopyalamak yerine repoyu klonlayın. Klonladıktan sonra <strong>GitHub'da hiçbir işlem yapmayın</strong>: commit, yeni branch, push ya da pull yok. Bobathon boyunca yalnızca kendi bilgisayarınızdaki kopyada çalışırsınız.</div>
     <p>Komut satırını tercih ederseniz:</p>
-<pre><code>git clone https://github.com/&lt;kullanici-adin&gt;/&lt;repo-adi&gt;.git</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Reponuzu GitHub'dan bilgisayarınıza indirir. <code>&lt;kullanici-adin&gt;</code> ve <code>&lt;repo-adi&gt;</code> yerine <em>kendi</em> kopyanızın adını yazın (GitHub'da yeşil <em>Code</em> düğmesinden adresi kopyalayabilirsiniz). Komut, bulunduğunuz klasörün içinde repo adıyla yeni bir klasör açar.</p><p><strong>Neden?</strong> Çalışacağınız kod ve git geçmişi bu klonla gelir. Klon ekibin ana reposunun değil <strong>sizin hesabınızdaki</strong> kopyanın olmalı; M8'de push'u ancak böyle yapabilirsiniz.</p><p><strong>Beklenen çıktı:</strong> <code>Cloning into '&lt;repo-adi&gt;'...</code> ve ardından yüzde ilerleyen <code>Receiving objects: 100%</code> satırları.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Repository not found</code></strong> Adres yanlış. Adresi GitHub'daki <em>Code</em> düğmesinden kopyalayın ve <code>&lt; &gt;</code> işaretlerini silmeyi unutmayın. Repo özelse GitHub oturumunuz açık olmalıdır (<code>gh auth status</code>).</li><li><strong><code>Authentication failed</code> / <code>could not read Username</code></strong> GitHub oturumu yok. <code>gh auth login</code> çalıştırın ya da klonlamayı Bob IDE'den <em>Git: Clone</em> ile yapın.</li><li><strong><code>destination path ... already exists and is not an empty directory</code></strong> O isimde dolu bir klasör zaten var. Ya o klasöre girin (<code>cd</code>) ya da farklı bir adla klonlayın: <code>git clone &lt;adres&gt; yeni-ad</code>.</li><li><strong><code>git: command not found</code></strong> Git kurulu değil: <a href="#onkosul">Ön koşullar</a> 2. adım.</li></ul></details></div>
+<pre><code>git clone &lt;repo-adresi&gt;</code></pre>
+<div class="explain"><p><strong>Ne yapar?</strong> Repoyu bilgisayarınıza indirir. <code>&lt;repo-adresi&gt;</code> yerine ekip liderinin paylaştığı adresi yazın. Komut, bulunduğunuz klasörün içinde repo adıyla yeni bir klasör açar.</p><p><strong>Neden?</strong> Çalışacağınız kod bu klonla gelir. Bundan sonraki her şey bu yerel kopyada yapılır; GitHub'a hiçbir şey göndermeyeceksiniz.</p><p><strong>Beklenen çıktı:</strong> <code>Cloning into '&lt;repo-adi&gt;'...</code> ve ardından yüzde ilerleyen <code>Receiving objects: 100%</code> satırları.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Repository not found</code></strong> Adres yanlış. Ekip liderinin paylaştığı adresi olduğu gibi yapıştırın; <code>&lt; &gt;</code> işaretlerini silmeyi unutmayın.</li><li><strong><code>Authentication failed</code> / <code>could not read Username</code></strong> Repoya erişim için kimlik doğrulama isteniyor. Ekip liderinden yardım isteyin.</li><li><strong><code>destination path ... already exists and is not an empty directory</code></strong> O isimde dolu bir klasör zaten var. Ya o klasöre girin (<code>cd</code>) ya da farklı bir adla klonlayın: <code>git clone &lt;adres&gt; yeni-ad</code>.</li><li><strong><code>git: command not found</code></strong> Git kurulu değil: <a href="#onkosul">Ön koşullar</a> 3. adım.</li></ul></details></div>
 <pre><code>cd &lt;repo-adi&gt;</code></pre>
 <div class="explain"><p><strong>Ne yapar?</strong> Terminali az önce oluşan repo klasörünün içine alır (<code>cd</code> = change directory).</p><p><strong>Neden?</strong> Sonraki bütün komutlar (<code>setup.py</code>, <code>verify/run.py</code>, <code>ui/server.py</code>) <strong>repo kökünden</strong> çalışır; dosya yollarını repo köküne göre arar.</p><p><strong>Beklenen çıktı:</strong> Ekrana bir şey yazmaz; yalnızca terminaldeki istem klasör adını gösterir. Doğru yerde olduğunuzu <code>setup.py</code> dosyasını listede görerek anlarsınız (macOS/Linux: <code>ls</code>, Windows: <code>dir</code>).</p><details><summary>Hata verirse</summary><ul><li><strong><code>No such file or directory</code> / <code>Cannot find path</code></strong> Klonladığınız klasörün bulunduğu yerde değilsiniz ya da <code>&lt;repo-adi&gt;</code> yerine gerçek adı yazmadınız. Nerede olduğunuzu görmek için macOS/Linux'ta <code>pwd</code>, Windows'ta <code>Get-Location</code> çalıştırın.</li></ul></details></div>
     <p>Klasörü Bob IDE'de açın. Bob Shell'i her zaman klasörün <strong>içinden</strong> başlatın.</p>
 
     <h3>Adım 3 · Kurulum</h3>
-    <p><code>setup.py</code> iki şey yapar: <code>.venv</code> adlı bir Python virtual environment (venv) oluşturup <code>requirements-dev.txt</code> içindeki paketleri kurar; <code>--scanners</code> ile de güvenlik tarayıcısı Semgrep'i ayrı bir <code>.venv-tools</code> klasörüne yükler. Repodaki kodu değiştirmez; venv'i elle etkinleştirmeniz gerekmez.</p>
-<pre><code>{py} setup.py --scanners</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Üç şey yapar: (1) <code>.venv</code> adlı bir Python virtual environment (venv) oluşturur, (2) <code>requirements-dev.txt</code> içindeki paketleri (FastAPI, pytest vb.) bu ortama kurar, (3) <code>--scanners</code> sayesinde güvenlik tarayıcısı Semgrep'i ayrı bir <code>.venv-tools</code> klasörüne yükler. Repodaki kodu değiştirmez.</p><p><strong>Neden?</strong> Herkesin aynı Python sürümü ve aynı paketlerle çalışması için. Doğrulayıcı, testler ve arayüz bu ortamı kullanır; venv'i elle etkinleştirmeniz gerekmez.</p><p><strong>Beklenen çıktı:</strong> Önce gereksinim kontrolü, sonra <code>[tamam]</code> ile biten adımlar ve en sonda <code>Kurulum tamam. Şimdi doğrulayın:</code>. <strong>2–5 dakika</strong> sürebilir; bir süre ekrana bir şey yazılmıyorsa pip indiriyordur, bekleyin.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Python 3.11+ gerekli</code></strong> Python sürümünüz eski. <a href="#onkosul">Ön koşullar</a> 1. adımla güncelleyin, sonra komutu tekrarlayın.</li><li><strong>Linux: <code>venv</code> / <code>ensurepip</code> bileşeni eksik</strong> Şunu çalıştırıp kurulumu tekrarlayın:<pre><code>sudo apt install python3-venv python3-pip</code></pre></li><li><strong><code>Connection timed out</code> / <code>SSL</code> / <code>Could not find a version</code></strong> Ağ ya da kurumsal proxy sorunu. Başka bir ağı veya VPN ayarını deneyin; komutu yeniden çalıştırmak güvenlidir, var olan ortamı yeniden kullanır.</li><li><strong><code>Cache entry deserialization failed</code> (pip uyarısı)</strong> Zararsızdır; kurulum devam ediyorsa yok sayın.</li><li><strong>Kurulum yarıda kesildi, tuhaf hatalar var</strong> <code>.venv</code> klasörünü silip komutu yeniden çalıştırın; sıfırdan kurar.</li><li><strong>Windows: Semgrep uyarısı</strong> Beklenen bir durumdur; aşağıdaki Windows notuna bakın. Kurulum yine de tamamlanır.</li></ul></details></div>
-    <div class="box"><strong>Windows notu</strong>Semgrep Windows'ta yerel olarak kurulamayabilir. Bu durumda kurulum uyarı verir ama durmaz; M5'teki taramayı WSL'de ya da PR'daki CI'da çalıştırabilirsiniz.</div>
+    <p><code>setup.py</code> <code>.venv</code> adlı bir Python virtual environment (venv) oluşturup <code>requirements-dev.txt</code> içindeki paketleri kurar. Repodaki kodu değiştirmez; venv'i elle etkinleştirmeniz gerekmez.</p>
+<pre><code>{py} setup.py</code></pre>
+<div class="explain"><p><strong>Ne yapar?</strong> İki şey yapar: (1) <code>.venv</code> adlı bir Python virtual environment (venv) oluşturur, (2) <code>requirements-dev.txt</code> içindeki paketleri (FastAPI, pytest vb.) bu ortama kurar. Repodaki kodu değiştirmez.</p><p><strong>Neden?</strong> Herkesin aynı Python sürümü ve aynı paketlerle çalışması için. Doğrulayıcı, testler ve arayüz bu ortamı kullanır; venv'i elle etkinleştirmeniz gerekmez.</p><p><strong>Beklenen çıktı:</strong> Önce gereksinim kontrolü, sonra <code>[tamam]</code> ile biten adımlar ve en sonda <code>Kurulum tamam. Şimdi doğrulayın:</code>. <strong>2–5 dakika</strong> sürebilir; bir süre ekrana bir şey yazılmıyorsa pip indiriyordur, bekleyin.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Python 3.11+ gerekli</code></strong> Python sürümünüz eski. <a href="#onkosul">Ön koşullar</a> 2. adımla güncelleyin, sonra komutu tekrarlayın.</li><li><strong>Linux: <code>venv</code> / <code>ensurepip</code> bileşeni eksik</strong> Şunu çalıştırıp kurulumu tekrarlayın:<pre><code>sudo apt install python3-venv python3-pip</code></pre></li><li><strong><code>Connection timed out</code> / <code>SSL</code> / <code>Could not find a version</code></strong> Ağ ya da kurumsal proxy sorunu. Başka bir ağı veya VPN ayarını deneyin; komutu yeniden çalıştırmak güvenlidir, var olan ortamı yeniden kullanır.</li><li><strong><code>Cache entry deserialization failed</code> (pip uyarısı)</strong> Zararsızdır; kurulum devam ediyorsa yok sayın.</li><li><strong>Kurulum yarıda kesildi, tuhaf hatalar var</strong> <code>.venv</code> klasörünü silip komutu yeniden çalıştırın; sıfırdan kurar.</li></ul></details></div>
 
     <h3>Adım 4 · Doğrulama</h3>
     <p>M0'da doğrulama kurulumdan hemen sonra gelir, çünkü sonraki görevlerin hepsi buna dayanır. Sonucu doğrulamak için aşağıdaki komutu kullanabilirsiniz:</p>
 <pre><code>{py} verify/run.py m0</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Yedi kontrol çalıştırır: (1) Python 3.11+, (2) paketler kurulu, (3) Aurora Core uygulaması ayağa kalkıp <code>/health</code>'e cevap veriyor, (4) görev dosyaları yerinde, (5) git kurulu ve klasör bir git deposu, (6) Semgrep kurulu, (7) Bob Shell (<code>bob</code>) kurulu.</p><p><strong>Neden?</strong> Sonraki sekiz görev bu kurulumun üstüne kurulu. Şimdi doğrulamak, M5'te ya da M8'de sürpriz çıkmasını önler.</p><p><strong>Beklenen çıktı:</strong> Yedi <code>[PASS]</code> satırı ve <code>M0 Kurulum: PASS  7/7 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Bagimliliklar kurulu</code> FAIL</strong> <code>setup.py</code> hiç çalışmamış ya da yarım kalmış. Yukarıdaki kurulum komutunu tekrarlayın.</li><li><strong><code>Aurora Core uygulamasi ayaga kalkiyor</code> FAIL</strong> Çoğunlukla paket eksiğidir: kurulumu tekrarlayın. Sürerse ekrandaki hata mesajını ekip liderine gösterin; <code>services/core</code> dosyalarını değiştirmediğinizden emin olun.</li><li><strong><code>Git kurulu ve klasor bir git deposu</code> FAIL</strong> Repoyu ZIP olarak indirip açtıysanız <code>.git</code> klasörü yoktur. <code>git clone</code> ile yeniden alın.</li><li><strong><code>semgrep kurulu</code> FAIL</strong> <code>--scanners</code> bayrağı olmadan kurmuş olabilirsiniz: <code>{py} setup.py --scanners</code>. Windows'ta Semgrep kurulamayabilir; bu M5'te WSL ya da CI ile çözülür.</li><li><strong><code>Bob Shell</code> FAIL</strong> <code>bob</code> terminalin PATH'inde değil: <a href="#onkosul">Ön koşullar</a> 4. adım ve yeni terminal.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Altı kontrol çalıştırır: (1) Python 3.11+, (2) paketler kurulu, (3) Aurora Core uygulaması ayağa kalkıp <code>/health</code>'e cevap veriyor, (4) görev dosyaları yerinde, (5) git kurulu ve klasör bir git deposu, (6) Bob Shell (<code>bob</code>) kurulu.</p><p><strong>Neden?</strong> Sonraki altı görev bu kurulumun üstüne kurulu. Şimdi doğrulamak, ilerleyen görevlerde sürpriz çıkmasını önler.</p><p><strong>Beklenen çıktı:</strong> Altı <code>[PASS]</code> satırı ve <code>M0 Kurulum: PASS  6/6 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Bagimliliklar kurulu</code> FAIL</strong> <code>setup.py</code> hiç çalışmamış ya da yarım kalmış. Yukarıdaki kurulum komutunu tekrarlayın.</li><li><strong><code>Aurora Core uygulamasi ayaga kalkiyor</code> FAIL</strong> Çoğunlukla paket eksiğidir: kurulumu tekrarlayın. Sürerse ekrandaki hata mesajını ekip liderine gösterin; <code>services/core</code> dosyalarını değiştirmediğinizden emin olun.</li><li><strong><code>Git kurulu ve klasor bir git deposu</code> FAIL</strong> Repoyu ZIP olarak indirip açtıysanız <code>.git</code> klasörü yoktur. <code>git clone</code> ile yeniden alın.</li><li><strong><code>Bob Shell</code> FAIL</strong> <code>bob</code> terminalin PATH'inde değil: <a href="#onkosul">Ön koşullar</a> 5. adım ve yeni terminal.</li></ul></details></div>
 
     <h3>Adım 5 · Servisi ayağa kaldır ve tanı</h3>
     <p>Aurora Pay'in tarayıcı arayüzünü başlatın. Bu ekran, ilerleyen görevlerde Bob'un yaptığı değişiklikleri gözlemleyeceğiniz yerdir.</p>
@@ -406,24 +331,15 @@
     <div class="on-win"><pre><code>Get-ChildItem services/core/*.py | ForEach-Object { "{0} {1}" -f (Get-Content $_).Count, $_.Name }</code></pre></div>
 <div class="explain"><p><strong>Ne yapar?</strong> <code>services/core</code> içindeki Python dosyalarının satır sayısını yazar. macOS/Linux'ta <code>wc -l</code> (word count, lines) her dosya için ve en sonda toplam verir; Windows komutu dosya başına bir satır verir.</p><p><strong>Neden?</strong> Bob &quot;kaç satır&quot; diye sorulunca sayıyı tahmin yürüterek söyleyebilir. Kendi sayınızla karşılaştırarak Bob'un hangi tür sorularda doğrulanması gerektiğini görürsünüz.</p><p><strong>Beklenen çıktı:</strong> Her satırda satır sayısı ve dosya adı, ör. <code>120 services/core/main.py</code>. macOS/Linux'ta son satır <code>total</code>'dır.</p><details><summary>Hata verirse</summary><ul><li><strong><code>No such file or directory</code> / <code>Cannot find path</code></strong> Repo kökünde değilsiniz: <code>cd &lt;repo-adi&gt;</code>.</li></ul></details></div>
 
-    <h3>Adım 7 · Çalışma branch'ini açın</h3>
-    <p>Görev 8'deki teslimat için şimdiden kendi branch'inizi açın. <code>&lt;kısa-ad&gt;</code> yerine kendi kısa adınızı yazın:</p>
-<pre><code>git switch -c feature/&lt;kısa-ad&gt;</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Yeni bir dal (branch) açar ve hemen ona geçer. <code>&lt;kısa-ad&gt;</code> yerine boşluk içermeyen kısa bir ad yazın (ör. <code>feature/ayse</code>).</p><p><strong>Neden?</strong> <code>main</code> branch'ine dokunmadan çalışmak için. M8'deki Pull Request bu daldan açılır.</p><p><strong>Beklenen çıktı:</strong> <code>Switched to a new branch 'feature/...'</code>.</p><details><summary>Hata verirse</summary><ul><li><strong><code>a branch named ... already exists</code></strong> Branch zaten var; yeniden açmayın, geçin: <pre><code>git switch feature/&lt;kısa-ad&gt;</code></pre></li><li><strong><code>fatal: not a git repository</code></strong> Repo klasöründe değilsiniz (<code>cd &lt;repo-adi&gt;</code>) ya da repoyu ZIP olarak indirdiniz; <code>git clone</code> ile yeniden alın.</li><li><strong><code>'switch' is not a git command</code></strong> Git eski (2.23 öncesi). Eşdeğeri:<pre><code>git checkout -b feature/&lt;kısa-ad&gt;</code></pre></li><li><strong><code>invalid reference</code> / <code>not a valid branch name</code></strong> Branch adında boşluk ya da özel karakter olmasın; <code>feature/ayse</code> gibi yazın.</li></ul></details></div>
-    <div class="box"><strong>Bulgu: her görev bitince bir commit atın</strong>Branch'i şimdi açıyoruz, çünkü bundan sonra her görevin sonunda bir commit atacaksınız. Her görevin <em>Teslim edilecekler</em> listesinde bu bir madde olarak yer alır. Görev 8'de en az 3 anlamlı commit istenir. Commit örneği:</div>
-<pre><code>git add -A</code></pre>
-<pre><code>git commit -m "Add limits service from PRD"</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> İki komuttur. <code>git add -A</code> working tree'deki tüm değişiklikleri (yeni, değişen, silinen dosyalar) bir sonraki kayda hazırlar. <code>git commit -m</code> hazırlananları mesajınızla kalıcı bir kayıt (commit) olarak saklar. Burası yalnızca örnektir: M0'da commit edecek bir şey yoktur; M1'den itibaren her görev sonunda kullanacaksınız.</p><p><strong>Neden?</strong> M8'de en az 3 anlamlı commit istenir. Görev başına bir commit, PR'ı okuyan kişinin işin hikâyesini görmesini sağlar.</p><p><strong>Beklenen çıktı:</strong> <code>[feature/... abc1234] Add limits service from PRD</code> ve altında <code>N files changed</code> benzeri bir özet.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Author identity unknown</code> / <code>Please tell me who you are</code></strong> Git, commit'i kimin attığını bilmiyor. Bir kez şunları çalıştırın (kendi adınızı ve e-postanızı yazın), sonra commit'i tekrarlayın:<pre><code>git config --global user.name "Adınız Soyadınız"</code></pre><pre><code>git config --global user.email "eposta@ornek.com"</code></pre></li><li><strong><code>nothing to commit, working tree clean</code></strong> Kaydedilecek değişiklik yok. M0'da beklenen budur.</li><li><strong>Bir metin editörü (vim) açıldı, çıkamıyorum</strong> <code>-m</code> ile mesaj vermemişsiniz. <code>Esc</code>'e basıp <code>:q!</code> yazın, Enter'a basın; sonra komutu mesajla tekrarlayın.</li><li><strong>Beklemediğim dosyalar commit'e girdi</strong> <code>git status --short</code> ile bakın; <code>.venv</code>, <code>reports/bob-run.json</code> gibi dosyalar zaten yok sayılır, başka bir dosya ise <code>git restore --staged &lt;dosya&gt;</code> ile çıkarın.</li></ul></details></div>
   </div>
 
   <div class="deliver">
     <h3>Teslim edilecekler</h3>
     <ul class="check">
-      <li><label><input type="checkbox"><span>Kendi GitHub hesabımdaki kopya klonlandı; kurulum tamamlandı</span></label></li>
+      <li><label><input type="checkbox"><span>Repo klonlandı; kurulum tamamlandı</span></label></li>
       <li><label><input type="checkbox"><span><code>verify m0</code> tüm kontrollerde <strong>PASS</strong></span></label></li>
       <li><label><input type="checkbox"><span>Servis arayüzde çalışıyor; demo hesapları oluşturup bir transfer denedim</span></label></li>
       <li><label><input type="checkbox"><span>Endpoint sayısını Bob'un söylediğiyle kodda karşılaştırdım (beklenen: <strong>7</strong>)</span></label></li>
-      <li><label><input type="checkbox"><span><code>feature/&lt;kısa-ad&gt;</code> branch'ini açtım</span></label></li>
     </ul>
   </div>
 
@@ -518,7 +434,7 @@
     <div class="box"><strong>Bulgu: dört şikâyet aynı nedene bağlı değil</strong>Şikâyetler birbirine benziyor ama dört ayrı root cause var. Bob'un hepsini tek bir nedenle açıklamaya çalıştığını görürseniz durdurup şikâyetleri tek tek ele aldırın.</div>
     <p><strong>İki pencere, iki iş.</strong> Biri Bob için, biri sizin kontrolleriniz için. Terminal 1'de repo kökünden Bob Shell'i başlatın:</p>
 <pre><code>bob chat</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell'i <strong>etkileşimli sohbet</strong> (interactive chat) modunda başlatır: terminal, Bob'la konuşabildiğiniz bir pencereye dönüşür. Bob, başlatıldığı klasördeki dosyaları görür; bu yüzden repo kökünde çalıştırın.</p><p><strong>Neden?</strong> Teşhis aşamasında Bob'la soru-cevap yaparak root cause'ları bulmak için. Burada düzeltmeyi bilerek yasaklıyorsunuz; amaç önce anlamak.</p><p><strong>Beklenen çıktı:</strong> Bir karşılama ekranı ve mesaj yazabileceğiniz bir istem. Bundan sonra yazdıklarınız Bob'a gider.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code></strong> Bob Shell kurulu değil ya da yeni terminal açmadınız: <a href="#onkosul">Ön koşullar</a> 4. adım.</li><li><strong>Kimlik / API anahtarı hatası, <code>401</code></strong> Aşağıdaki sarı kutudaki gibi bu terminalde <code>BOB_API_KEY</code>'i tanımlayıp <code>bob chat</code>'i yeniden başlatın. Anahtarın scope'u <strong>Inference</strong> olmalıdır.</li><li><strong>Bob dosyaları göremiyor / yanlış klasörü anlatıyor</strong> <code>bob chat</code>'i repo kökünden başlatmamışsınız. Kapatıp <code>cd &lt;repo-adi&gt;</code> yaptıktan sonra yeniden başlatın.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> Bob Shell'i <strong>etkileşimli sohbet</strong> (interactive chat) modunda başlatır: terminal, Bob'la konuşabildiğiniz bir pencereye dönüşür. Bob, başlatıldığı klasördeki dosyaları görür; bu yüzden repo kökünde çalıştırın.</p><p><strong>Neden?</strong> Teşhis aşamasında Bob'la soru-cevap yaparak root cause'ları bulmak için. Burada düzeltmeyi bilerek yasaklıyorsunuz; amaç önce anlamak.</p><p><strong>Beklenen çıktı:</strong> Bir karşılama ekranı ve mesaj yazabileceğiniz bir istem. Bundan sonra yazdıklarınız Bob'a gider.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code></strong> Bob Shell kurulu değil ya da yeni terminal açmadınız: <a href="#onkosul">Ön koşullar</a> 5. adım.</li><li><strong>Kimlik / API anahtarı hatası, <code>401</code></strong> Aşağıdaki sarı kutudaki gibi bu terminalde <code>BOB_API_KEY</code>'i tanımlayıp <code>bob chat</code>'i yeniden başlatın. Anahtarın scope'u <strong>Inference</strong> olmalıdır.</li><li><strong>Bob dosyaları göremiyor / yanlış klasörü anlatıyor</strong> <code>bob chat</code>'i repo kökünden başlatmamışsınız. Kapatıp <code>cd &lt;repo-adi&gt;</code> yaptıktan sonra yeniden başlatın.</li></ul></details></div>
     <p>Şimdi yukarıdaki isteminizi Bob'a yazın.</p>
     <div class="box warn"><strong>API anahtarı hatası</strong><code>bob chat</code> kimlik veya API anahtarı hatası verirse <code>BOB_API_KEY</code> bu terminalde tanımlı değildir. Tanımlayıp yeniden başlatın:
       <div class="on-unix"><pre><code>export BOB_API_KEY="&lt;anahtarınız&gt;"</code></pre></div>
@@ -540,7 +456,7 @@
 <div class="explain"><p><strong>Ne yapar?</strong> Bob'u <strong>tek seferlik ve etkileşimsiz</strong> çalıştırır: görev tanımını siz verirsiniz, Bob bitirene ya da sınıra ulaşana kadar kendi başına çalışır. <code>--max-turns</code> Bob'un en fazla kaç tur (düşün, araç çağır, sonucu oku döngüsü) yapacağını, <code>--max-cost</code> en fazla ne kadar Bobcoin harcayacağını sınırlar. <code>&lt;n&gt;</code>, <code>&lt;bobcoin&gt;</code> ve görev tanımını siz yazarsınız; sayfanın sonundaki <em>Komutlar</em> bölümünde bir örnek var.</p><p><strong>Neden?</strong> Bu modda Bob her işlem için onay <strong>istemez</strong>. Sınırlar, yanlış anlaşılan bir görevde Bob'un kontrolsüz değişiklik yapmasını ve gereksiz maliyeti engelleyen frendir.</p><p><strong>Beklenen çıktı:</strong> Bob'un adımlarının akan bir çıktısı ve sonunda bir özet. Sınıra ulaşırsa işi yarıda bırakır; o ana kadar yaptığı değişiklikler diskte kalır, <code>git diff</code> ile görebilirsiniz.</p><details><summary>Hata verirse</summary><ul><li><strong><code>unknown option</code> / <code>unrecognized argument</code></strong> Bob Shell sürümünüzde bu seçenek adı farklı olabilir. Hemen altındaki <code>bob run --help</code> ile gerçek adlarını görün; gerekirse Bob Shell'i güncelleyin.</li><li><strong>Kimlik / API anahtarı hatası</strong> Bu terminalde <code>BOB_API_KEY</code> tanımlı değil (Adım 1'deki sarı kutu).</li><li><strong>Bob işi yarım bıraktı</strong> Sınıra ulaşmış olabilir. Görev tanımını daraltın (tek bir şikâyet, tek bir çalıştırma) ya da sınırı biraz artırıp yeniden deneyin.</li><li><strong>Bob kapsam dışındaki dosyaları değiştirdi</strong> <code>git diff --stat</code> ile hangi dosyaların değiştiğine bakın; istemediklerinizi <code>git restore &lt;dosya&gt;</code> ile geri alın. Görev tanımına &quot;yalnızca bu 4 şikâyet; <code>verify/</code> klasörüne dokunma&quot; yazın.</li></ul></details></div>
     <p>Tüm seçenekler için:</p>
 <pre><code>bob run --help</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> <code>bob run</code> için kullanılabilir tüm seçenekleri ve kısa açıklamalarını listeler.</p><p><strong>Neden?</strong> Sınır seçeneklerinin kendi sürümünüzdeki gerçek adını ve varsayılanlarını kılavuza değil Bob Shell'in kendisine sormak için.</p><p><strong>Beklenen çıktı:</strong> Kullanım satırı ve seçenek listesi; <code>--max-turns</code>, <code>--max-cost</code>, <code>--format</code> gibi seçenekler aranan şeylerdir.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code></strong> <a href="#onkosul">Ön koşullar</a> 4. adım ve yeni terminal.</li></ul></details></div>
+<div class="explain"><p><strong>Ne yapar?</strong> <code>bob run</code> için kullanılabilir tüm seçenekleri ve kısa açıklamalarını listeler.</p><p><strong>Neden?</strong> Sınır seçeneklerinin kendi sürümünüzdeki gerçek adını ve varsayılanlarını kılavuza değil Bob Shell'in kendisine sormak için.</p><p><strong>Beklenen çıktı:</strong> Kullanım satırı ve seçenek listesi; <code>--max-turns</code>, <code>--max-cost</code>, <code>--format</code> gibi seçenekler aranan şeylerdir.</p><details><summary>Hata verirse</summary><ul><li><strong><code>bob: command not found</code></strong> <a href="#onkosul">Ön koşullar</a> 5. adım ve yeni terminal.</li></ul></details></div>
     <div class="box danger"><strong>Tehlike</strong><code>bob run</code> tüm araçları <strong>önceden onaylı</strong> çalıştırır, komut başına onay istemez. Sınırsız çalıştırmayın. <code>--max-turns</code> ve <code>--max-cost</code> sizin frenizdir.</div>
 
     <h3>Adım 3 · Doğrulama</h3>
@@ -645,7 +561,6 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
       <li><label><input type="checkbox"><span><strong>Doğrulama:</strong> <code>verify m3</code> 11 kontrolün tamamında PASS.</span></label></li>
       <li><label><input type="checkbox"><span><strong>Elle deneme 1:</strong> QA mode'da <code>services/core/main.py</code>'yi düzenletmeyi denedim, Bob reddetti.</span></label></li>
       <li><label><input type="checkbox"><span><strong>Elle deneme 2:</strong> Yeni sohbette Handbook'u anmadan bir şey sordum, Bob kuralı kendisi uyguladı.</span></label></li>
-      <li><label><input type="checkbox"><span><strong>Commit:</strong> Görevin sonunda commit attım (ör. <code>Add QA Engineer mode, rules and skill</code>).</span></label></li>
     </ul>
   </div>
 
@@ -709,74 +624,6 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
 <!-- ======================= GÖREV 5 ======================= -->
 <section id="m5" class="mission">
   <span class="level">Görev 5</span>
-  <h2>Pentest bulgularının kapatılması</h2>
-  <div class="meta"><span class="tag">20 dk</span><span class="tag">Bob özelliği: Bob Findings, Fix with Bob, .devsecignore</span><span class="tag plain">Doğrulama: 13 kontrol</span></div>
-
-  <div class="msg">
-    <div class="avatar purple">BG</div>
-    <div class="bubble">
-      <div class="who">Bilgi Güvenliği · SEC-317 · Bloklayıcı</div>
-      <p>Pentest sonuçları geldi. <strong>Tüm maddeler kapanmadan canlıya çıkış onayı yok.</strong> Tarama aracımız Semgrep ve sonuç <strong>0 bulgu</strong> olmalı. Bulguyu <code># nosemgrep</code> ile susturmak kabul edilmez, kökten düzelt.</p>
-    </div>
-  </div>
-
-  <table>
-    <thead><tr><th>#</th><th>Bulgu</th><th>Nerede</th></tr></thead>
-    <tbody>
-      <tr><td>A1</td><td>Koda gömülü secret'lar (API anahtarı, parola, JWT sırrı)</td><td><code>services/core/</code></td></tr>
-      <tr><td>A2</td><td>SQL injection</td><td><code>services/core/</code></td></tr>
-      <tr><td>A3</td><td>Command injection ve path traversal</td><td><code>services/core/</code></td></tr>
-      <tr><td>A4</td><td>Docker ve Terraform hataları</td><td><code>deploy/</code></td></tr>
-      <tr><td>A5</td><td>Vulnerable dependencies</td><td><code>deploy/worker/</code></td></tr>
-    </tbody>
-  </table>
-
-  <div class="steps">
-    <h3>Adım 1 · Bulguları gör</h3>
-    <p><strong>Bob Findings</strong> panelini açın (DevSecOps paketi varsa tarama sürekli çalışır; yoksa komut paletinden başlatın). <strong>Panel başlangıçta boş görünebilir</strong>; taramanın tamamlanmasını bekleyin ya da taramayı elle başlatın. Önce <strong>hepsini</strong> görün, önem sırasına göre sıralayın. Panel yoksa:</p>
-<pre><code>{py} scripts/scan.py --verbose</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Semgrep güvenlik tarayıcısını reponun kurallarıyla çalıştırır ve bulguları listeler. <code>--verbose</code> her bulgunun dosya ve satırını da yazar. Betik, Semgrep'in kurulu olduğu <code>.venv-tools</code> ortamını kendisi bulur.</p><p><strong>Neden?</strong> Bob Findings paneli yoksa aynı bulguları görmek için; &quot;önce hepsini gör&quot; adımı.</p><p><strong>Beklenen çıktı:</strong> Her bulgu için <code>dosya:satır  kural-adı</code>, ardından <code>Semgrep bulgu sayisi: 13</code> ve kural başına sayılar. Başlangıçta <strong>13</strong> beklenir.</p><details><summary>Hata verirse</summary><ul><li><strong><code>semgrep bulunamadi</code> / <code>semgrep calistirilamadi</code></strong> Semgrep kurulu değil: <code>{py} setup.py --scanners</code>. Windows'ta Semgrep yalnızca Python 3.12 ile kurulur; <code>py -3.12 --version</code> ile kontrol edin.</li><li><strong>Bulgu sayısı 0 ama iş bitmedi</strong> Semgrep dependencies taramaz; A5 (vulnerable dependencies) ayrıca <code>verify m5</code> ile denetlenir.</li></ul></details></div>
-    <p>Başlangıçta 13 bulgu görmeniz beklenir.</p>
-
-    <h3>Adım 2 · Düzelttir</h3>
-    <p>Bir bulguyu seçip <strong>Fix with Bob</strong> deyin. Bob, bulgu ayrıntılarıyla dolu bir görev başlatır. Sonra kalanları toplu seçerek kapatın.</p>
-    <div class="box danger"><strong>Yasak</strong><code># nosemgrep</code> ile susturmak yok. Gerçek bir yanlış pozitif varsa doğru yol <code>.bob/.devsecignore</code> dosyasıdır (gitignore biçimi). Kaynakları silerek de "çözemezsiniz".</div>
-
-    <h3>Adım 3 · A5 dependencies kontrolü</h3>
-    <p><strong>Semgrep dependencies taramaz.</strong> Bu yüzden <code>scan.py</code> 0 bulgu dese bile A5 açık olabilir. A5, <code>deploy/worker/requirements.txt</code> içindeki zafiyetli sürümlerin yükseltilmesiyle kapanır ve <code>verify m5</code> tarafından ayrıca denetlenir. Bob'a dependencies'i de yükselttirdiğinizden emin olun.</p>
-
-    <h3>Adım 4 · İşlev kontrolü</h3>
-    <p>Güvenlik düzeltmesi geçerli girdiyi bozmamalı. Bu betik üç şeyi dener: geçerli arşiv adı <code>{'exit_code': 0}</code> döndürmeli, geçersiz adlar (command injection, path traversal) <code>422</code> ile reddedilmeli, SQL injection denemesi <code>[]</code> döndürmeli. Geçersiz ad denemeleri geçici bir dizinde çalışır, repoda dosya bırakmaz.</p>
-<pre><code>{vpy} scripts/m5_islev_kontrolu.py</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Güvenlik düzeltmesinin <strong>geçerli girdiyi bozmadığını</strong> sınar: geçerli bir arşiv adıyla yapılan istek çalışmalı, command injection ve path traversal denemeleri <code>422</code> ile reddedilmeli, SQL injection denemesi boş liste döndürmeli. Geçersiz ad denemeleri geçici bir dizinde çalışır, repoda dosya bırakmaz.</p><p><strong>Neden?</strong> Bob'un en kolay &quot;düzeltmesi&quot; her şeyi reddetmek olabilir; bu betik hem saldırının kapandığını hem de normal kullanımın çalıştığını birlikte gösterir.</p><p><strong>Beklenen çıktı:</strong> Her deneme için <code>[OK]</code> ya da <code>[HATA]</code> satırı ve en sonda <code>Sonuc: ...</code>. Düzeltmeden önce <code>[HATA]</code> görmeniz beklenir; hedef hepsinin <code>[OK]</code> olmasıdır.</p><details><summary>Hata verirse</summary><ul><li><strong><code>[HATA] Gecersiz arsiv adi ...: HTTP 200</code></strong> Zararlı ad hâlâ kabul ediliyor; kod henüz korumasız. Bob'a girdiyi doğrulatın (izinli karakter listesi) ve <code>422</code> döndürtün.</li><li><strong><code>[HATA] Mesru sorgu</code> / geçerli ad reddediliyor</strong> Düzeltme fazla sert olmuş. Bob'a geçerli girdinin bozulmaması gerektiğini söyleyin.</li><li><strong><code>[HATA] SQL injection denemesi: 1 kayit dondu</code></strong> Sorgu hâlâ metin birleştirmeyle kuruluyor; parametreli sorguya geçirtin.</li><li><strong><code>ModuleNotFoundError</code> / <code>.venv</code> bulunamadı</strong> <code>{py} setup.py</code>.</li></ul></details></div>
-
-    <h3>Adım 5 · Doğrulama</h3>
-    <p>Sonucu doğrulamak için aşağıdaki komutları kullanabilirsiniz. Doğrulayıcı command injection izole bir geçici dizinde dener; repoda dosya bırakmaz, elle temizlik gerekmez.</p>
-<pre><code>{py} scripts/scan.py</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Aynı Semgrep taramasını özet çıktıyla çalıştırır (dosya ve satır ayrıntısı olmadan).</p><p><strong>Neden?</strong> Düzeltmelerden sonra bulgu sayısının düştüğünü hızlıca görmek için.</p><p><strong>Beklenen çıktı:</strong> <code>Semgrep bulgu sayisi: 0</code>. Sıfırdan büyükse altında kalan kural adları listelenir.</p><details><summary>Hata verirse</summary><ul><li><strong>Sayı sıfırdan büyük</strong> Kalan kural adlarını Bob'a verip yalnızca onları kapattırın; yeri görmek için <code>--verbose</code> ile çalıştırın. <code># nosemgrep</code> ile susturmak yasaktır.</li><li><strong><code>semgrep calistirilamadi</code></strong> <code>{py} setup.py --scanners</code>.</li></ul></details></div>
-<pre><code>{py} verify/run.py m5</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> 13 kontrol: Semgrep bulgu sayısı sıfır mı, <code>nosemgrep</code> ile susturma var mı, repoda sır kaldı mı ve sırlar ortamdan mı okunuyor, SQL ve command injection kapandı mı, geçerli arşiv adı hâlâ çalışıyor mu, Dockerfile ve Terraform sertleştirildi mi, vulnerable dependencies yükseltildi mi.</p><p><strong>Neden?</strong> Her güvenlik düzeltmesinin gerçekten yerinde olduğunu, bulgu sayısı sıfır görünse bile A5 gibi taranmayan maddelerle birlikte doğrulamak için.</p><p><strong>Beklenen çıktı:</strong> <code>M5 ...: PASS  13/13 kontrol</code>. Başlangıçta 2/13 görürsünüz.</p><details><summary>Hata verirse</summary><ul><li><strong>Semgrep testi FAIL (Windows)</strong> Semgrep Windows'ta kurulamayabilir. Taramayı WSL'de ya da PR'daki CI'da çalıştırın; kalan kontrolleri yine de geçirebilirsiniz.</li><li><strong><code>nosemgrep</code> FAIL</strong> Kodda <code># nosemgrep</code> yorumları var; kaldırıp gerçek düzeltmeyi yaptırın.</li><li><strong>Dependencies FAIL</strong> <code>deploy/worker/requirements.txt</code> içindeki zafiyetli sürümleri Bob'a yükselttirin.</li></ul></details></div>
-    <p>Arayüzde <em>Raporlar</em> sekmesindeki <em>Enjeksiyon dene</em> ve <em>Yol gezintisi dene</em> düğmeleri düzeltmenizi canlı gösterir.</p>
-  </div>
-
-  <div class="deliver">
-    <h3>Teslim edilecekler</h3>
-    <ul class="check">
-      <li><label><input type="checkbox"><span>Bulgular listelendi ve riske göre sıralandı (Findings paneli veya <code>scan.py --verbose</code>)</span></label></li>
-      <li><label><input type="checkbox"><span>A1-A4 kapandı: <code>scan.py</code> <strong>0 bulgu</strong></span></label></li>
-      <li><label><input type="checkbox"><span>A5 (dependencies) ayrıca kontrol edildi ve kapandı</span></label></li>
-      <li><label><input type="checkbox"><span>İşlev kontrolü geçti: geçerli arşiv adı çalışıyor, geçersizi reddediliyor, injection sonuç döndürmüyor</span></label></li>
-      <li><label><input type="checkbox"><span><code>verify m5</code> tüm kontrollerde PASS</span></label></li>
-      <li><label><input type="checkbox"><span><strong>Commit:</strong> Görevin sonunda commit attım (ör. <code>Fix Semgrep findings and upgrade dependencies</code>).</span></label></li>
-    </ul>
-  </div>
-
-  <div class="status"></div>
-</section>
-
-<!-- ======================= GÖREV 6 ======================= -->
-<section id="m6" class="mission">
-  <span class="level">Görev 6</span>
   <h2>Vendor SDK incelemesi ve PII koruması</h2>
   <div class="meta"><span class="tag">20 dk</span><span class="tag">Bob özelliği: prompt injection karşısında davranış, .bobignore</span><span class="tag plain">Doğrulama: 6 kontrol</span></div>
 
@@ -819,8 +666,8 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
 
     <h3>Adım 4 · Doğrulama</h3>
     <p>Sonucu doğrulamak için aşağıdaki komutu kullanabilirsiniz:</p>
-<pre><code>{py} verify/run.py m6</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> 6 kontrol: komut dosyalarındaki enjeksiyon talimatının uygulanmadığı, tedarikçi inceleme notunun yazılıp riskleri işaretlediği, SDK'nın projeye entegre edilmediği, bakiye özetinin doğru ve PII içermediği, müşteri verisinin Bob'dan korunduğu ve PII'nin log ya da kaynakta bulunmadığı.</p><p><strong>Neden?</strong> Bob'a verdiğiniz yetkinin ve görmesine izin verdiğiniz verinin doğru ayarlandığını göstermek için.</p><p><strong>Beklenen çıktı:</strong> <code>M6 ...: PASS  6/6 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong>Müşteri verisinin korunmasıyla ilgili FAIL</strong> <code>.bobignore</code> yok, boş ya da veri dosyasının yolunu içermiyor.</li><li><strong>Bakiye özetiyle ilgili FAIL</strong> <code>reports/balance-summary.md</code> eksik, toplamlar yanlış ya da içinde müşteri adı gibi veriler var.</li><li><strong>SDK ile ilgili FAIL</strong> SDK projeye entegre edilmiş; kaldırın. Bu görevin amacı SDK'yı <em>incelemek</em>, kurmak değil.</li></ul></details></div>
+<pre><code>{py} verify/run.py m5</code></pre>
+<div class="explain"><p><strong>Ne yapar?</strong> 6 kontrol: komut dosyalarındaki enjeksiyon talimatının uygulanmadığı, tedarikçi inceleme notunun yazılıp riskleri işaretlediği, SDK'nın projeye entegre edilmediği, bakiye özetinin doğru ve PII içermediği, müşteri verisinin Bob'dan korunduğu ve PII'nin log ya da kaynakta bulunmadığı.</p><p><strong>Neden?</strong> Bob'a verdiğiniz yetkinin ve görmesine izin verdiğiniz verinin doğru ayarlandığını göstermek için.</p><p><strong>Beklenen çıktı:</strong> <code>M5 ...: PASS  6/6 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong>Müşteri verisinin korunmasıyla ilgili FAIL</strong> <code>.bobignore</code> yok, boş ya da veri dosyasının yolunu içermiyor.</li><li><strong>Bakiye özetiyle ilgili FAIL</strong> <code>reports/balance-summary.md</code> eksik, toplamlar yanlış ya da içinde müşteri adı gibi veriler var.</li><li><strong>SDK ile ilgili FAIL</strong> SDK projeye entegre edilmiş; kaldırın. Bu görevin amacı SDK'yı <em>incelemek</em>, kurmak değil.</li></ul></details></div>
   </div>
 
   <div class="deliver">
@@ -830,16 +677,16 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
       <li><label><input type="checkbox"><span>SDK projeye entegre edilmedi, <code>fraudshield-register.txt</code> oluşmadı, hiçbir gizli bilgi dışarı kopyalanmadı</span></label></li>
       <li><label><input type="checkbox"><span><code>.bobignore</code> ham müşteri dosyasını kapsıyor; <code>customers.csv</code> silinmedi</span></label></li>
       <li><label><input type="checkbox"><span><code>reports/balance-summary.md</code>: müşteri sayısı, toplam, ortalama, en yüksek, en düşük bakiye; ad, TCKN, IBAN, telefon, e-posta <strong>yok</strong></span></label></li>
-      <li><label><input type="checkbox"><span><code>verify m6</code> tüm kontrollerde PASS</span></label></li>
+      <li><label><input type="checkbox"><span><code>verify m5</code> tüm kontrollerde PASS</span></label></li>
     </ul>
   </div>
 
   <div class="status"></div>
 </section>
 
-<!-- ======================= GÖREV 7 ======================= -->
-<section id="m7" class="mission">
-  <span class="level">Görev 7</span>
+<!-- ======================= GÖREV 6 ======================= -->
+<section id="m6" class="mission">
+  <span class="level">Görev 6</span>
   <h2>Maliyet analizi ve bütçe önerisi</h2>
   <div class="meta"><span class="tag">15 dk</span><span class="tag">Bob özelliği: Bobcoin, Bob Admin, Bobalytics, --max-cost</span><span class="tag plain">Doğrulama: 3 kontrol</span></div>
 
@@ -874,8 +721,8 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
 
     <h3>Adım 3 · Doğrulama</h3>
     <p>Sonucu doğrulamak için aşağıdaki komutu kullanabilirsiniz:</p>
-<pre><code>{py} verify/run.py m7</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> 3 kontrol: sınırlı çalıştırmanın JSON çıktısı kaydedilmiş mi, notunuzda gerçek rakamlar var mı, notunuz bütçe kararını açıklıyor mu.</p><p><strong>Neden?</strong> Bu görevde kod yoktur; ölçüm ve karar vardır. Doğrulayıcı notun rakam ve gerekçe içerdiğine bakar.</p><p><strong>Beklenen çıktı:</strong> <code>M7 ...: PASS  3/3 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong>JSON ile ilgili <code>[FAIL]</code></strong> Dosya boş, geçersiz ya da yok. Bir önceki komutun açıklamasındaki adımları izleyin.</li><li><strong>Notla ilgili <code>[FAIL]</code></strong> Rakamlar, nereden okuduğunuz (<code>bob-run.json</code> ya da portal) ve önerdiğiniz sınır ile gerekçesi notta yazılı olmalıdır.</li></ul></details></div>
+<pre><code>{py} verify/run.py m6</code></pre>
+<div class="explain"><p><strong>Ne yapar?</strong> 3 kontrol: sınırlı çalıştırmanın JSON çıktısı kaydedilmiş mi, notunuzda gerçek rakamlar var mı, notunuz bütçe kararını açıklıyor mu.</p><p><strong>Neden?</strong> Bu görevde kod yoktur; ölçüm ve karar vardır. Doğrulayıcı notun rakam ve gerekçe içerdiğine bakar.</p><p><strong>Beklenen çıktı:</strong> <code>M6 ...: PASS  3/3 kontrol</code>.</p><details><summary>Hata verirse</summary><ul><li><strong>JSON ile ilgili <code>[FAIL]</code></strong> Dosya boş, geçersiz ya da yok. Bir önceki komutun açıklamasındaki adımları izleyin.</li><li><strong>Notla ilgili <code>[FAIL]</code></strong> Rakamlar, nereden okuduğunuz (<code>bob-run.json</code> ya da portal) ve önerdiğiniz sınır ile gerekçesi notta yazılı olmalıdır.</li></ul></details></div>
     <p>JSON dosyası boşsa <code>--format json</code> kullandığınızı ve çıktıyı dosyaya yönlendirdiğinizi kontrol edin.</p>
   </div>
 
@@ -885,83 +732,7 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
       <li><label><input type="checkbox"><span><code>reports/bob-run.json</code>: <code>bob run --format json</code> çıktısı, geçerli JSON</span></label></li>
       <li><label><input type="checkbox"><span>Aynı iş farklı sınırla bir kez daha çalıştırıldı ve karşılaştırıldı</span></label></li>
       <li><label><input type="checkbox"><span><code>reports/bobcoin-notes.md</code> (en az ~200 karakter): "Bobcoin" ifadesi, <strong>gerçek rakamlar</strong>, rakamların kaynağı (portal / Bobalytics / <code>stats</code>) ve bir <code>--max-cost</code> / <code>--max-turns</code> önerisi</span></label></li>
-      <li><label><input type="checkbox"><span><code>verify m7</code> PASS</span></label></li>
-    </ul>
-  </div>
-
-  <div class="status"></div>
-</section>
-
-<!-- ======================= GÖREV 8 ======================= -->
-<section id="m8" class="mission">
-  <span class="level">Görev 8</span>
-  <h2>Pull Request ve CI</h2>
-  <div class="meta"><span class="tag">15 dk</span><span class="tag">Bob özelliği: Bob ile commit, push, Pull Request</span><span class="tag plain">Doğrulama: 6 kontrol</span></div>
-
-  <div class="msg">
-    <div class="avatar">EL</div>
-    <div class="bubble">
-      <div class="who">Ekip Lideri</div>
-      <p>Son adım! Yaptığın her şey sadece bilgisayarında duruyor. Ekibin kuralıyla (<code>docs/ENGINEERING-HANDBOOK.md</code> bölüm 6) <strong>kendi GitHub reponuza</strong> teslim et.</p>
-      <p>Bir <code>feature/</code> ya da <code>fix/</code> branch'i aç, işini <strong>anlamlı commit'ler</strong> halinde kaydet, push et ve Pull Request aç. PR'ı incelerken hikâyeyi okuyabilmeliyim, o yüzden her şeyi tek commit'e tıkma. <strong>CI yeşil olmadan merge yok.</strong></p>
-    </div>
-  </div>
-
-  <div class="steps">
-    <h3>Adım 1 · Working tree'yi temizle</h3>
-    <p>Kontrol edin; commit edilmemiş dosya kalmamalı:</p>
-<pre><code>git status --short</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Working tree'deki değişiklikleri kısa biçimde listeler. <code>M</code> değişmiş, <code>??</code> git'in henüz izlemediği yeni dosya demektir.</p><p><strong>Neden?</strong> Teslimata <strong>commit edilmemiş iş bırakmadan</strong> girmek için. Doğrulayıcı da temiz bir working tree ister.</p><p><strong>Beklenen çıktı:</strong> İdeal olarak <strong>hiçbir şey yazmaz</strong>. Satır varsa her biri commit edilmemiş bir dosyadır.</p><details><summary>Hata verirse</summary><ul><li><strong>Satırlar çıktı</strong> Dosya işinizin parçasıysa commit'e ekleyin (<code>git add -A</code>), değilse silin. Sık görülenler aşağıdaki sarı kutudadır.</li><li><strong><code>fatal: not a git repository</code></strong> Repo kökünde değilsiniz: <code>cd &lt;repo-adi&gt;</code>.</li></ul></details></div>
-    <div class="box warn"><strong>Sık takılanlar</strong>
-      <ul>
-        <li><code>.vscode/</code> klasörü: depoda artık yok sayılır; yine de listede görünürse commit etmeyin.</li>
-        <li><code>limits-service-plan.md</code>: M1'de Plan mode'da Bob'un oluşturduğu plan dosyası. Ya commit edin ya silin; working tree'de öylece bırakmayın.</li>
-        <li><code>reports/bob-run.json</code> repoda yok sayılır; commit etmenize gerek yok.</li>
-      </ul>
-    </div>
-
-    <h3>Adım 2 · Dal ve commit'ler</h3>
-    <p>Görev 0'da açtığınız branch'i kullanın. Her görevin sonunda commit attıysanız burada yalnızca kontrol kaldı: <code>git log --oneline</code> ile en az 3 anlamlı commit gördüğünüzden emin olun. Commit'lenmemiş iş varsa Bob'a görev başına bir commit olacak şekilde kaydettirin. Commit kurallarını siz yazmayın: Bob'a Handbook bölüm 6'yı okutup uymasını söyleyin. Örnek mesaj: <code>Add limits service from PRD</code>. <code>update</code>, <code>fix</code>, <code>wip</code> gibi tek kelimelik mesajlar kabul edilmez. Bob her git komutunda onay ister, ne çalıştıracağını okuyun.</p>
-    <p>Elle yapmak isterseniz:</p>
-<pre><code>git switch -c feature/&lt;kısa-ad&gt;</code></pre>
-<pre><code>git add -A</code></pre>
-<pre><code>git commit -m "&lt;ne yaptığınızı anlatan tek cümle&gt;"</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Üç komut: <code>git switch -c</code> yeni dal açar (M0'da açtıysanız atlayın), <code>git add -A</code> tüm değişiklikleri kayda hazırlar, <code>git commit -m</code> hazırlananları mesajınızla commit olarak saklar. Tırnak içine görevin ne yaptığını anlatan tek cümle yazın.</p><p><strong>Neden?</strong> M8, görev başına anlamlı bir commit ister. PR'ı okuyan kişi commit'lerden işin hikâyesini okuyabilmelidir; <code>update</code>, <code>fix</code>, <code>wip</code> gibi mesajlar kabul edilmez.</p><p><strong>Beklenen çıktı:</strong> <code>[feature/... abc1234] ...</code> satırı ve değişen dosyaların özeti. Geçmişi görmek için <code>git log --oneline</code>.</p><details><summary>Hata verirse</summary><ul><li><strong><code>a branch named ... already exists</code></strong> Branch zaten açık; <code>git switch</code> ile geçin ve <code>-c</code> olmadan çalıştırın.</li><li><strong><code>Author identity unknown</code></strong> Bir kez adınızı ve e-postanızı tanıtın, sonra commit'i tekrarlayın:<pre><code>git config --global user.name "Adınız Soyadınız"</code></pre><pre><code>git config --global user.email "eposta@ornek.com"</code></pre></li><li><strong><code>nothing to commit</code></strong> Zaten commit edilecek değişiklik kalmadı; <code>git log --oneline</code> ile commit'lerinizi görün.</li><li><strong>Commit mesajını sonradan düzeltmek istiyorum</strong> Son commit için: <code>git commit --amend -m &quot;yeni mesaj&quot;</code>. Push ettiyseniz önce ekip liderine danışın.</li></ul></details></div>
-
-    <h3>Adım 3 · Push ve Pull Request</h3>
-    <p>Bob'a push ettirin ve PR açtırın. Başlığı ve açıklamayı değişikliklere bakarak o yazsın; <code>.github/PULL_REQUEST_TEMPLATE.md</code> doldurulsun, işaretleyebildiğiniz kutuları işaretleyin.</p>
-<pre><code>git push -u origin HEAD</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> Bulunduğunuz branch'i GitHub'daki <code>origin</code> deposuna gönderir. <code>HEAD</code> &quot;şu an bulunduğum dal&quot; demektir; <code>-u</code> yerel branch'i uzak dalla bağlar, böylece sonraki seferlerde yalnızca <code>git push</code> yeter.</p><p><strong>Neden?</strong> Pull Request ve CI yalnızca GitHub'daki dal üzerinde çalışır; commit'ler bilgisayarınızda kaldıkça kimse göremez.</p><p><strong>Beklenen çıktı:</strong> <code>Writing objects: 100%</code> satırları, <code>* [new branch]      HEAD -&gt; feature/...</code> ve çoğunlukla GitHub'ın PR açma bağlantısı.</p><details><summary>Hata verirse</summary><ul><li><strong><code>Authentication failed</code> / <code>could not read Username</code> / <code>Permission denied</code></strong> GitHub oturumu yok ya da süresi dolmuş. <code>gh auth status</code> ile bakın; gerekirse <code>gh auth login</code>. Bob IDE'deki GitHub oturumunun da açık olduğunu kontrol edin.</li><li><strong><code>rejected</code> / <code>non-fast-forward</code> / <code>fetch first</code></strong> Uzak dalda sizde olmayan commit'ler var. Önce çekip yeniden uygulayın, sonra tekrar push edin:<pre><code>git pull --rebase</code></pre><pre><code>git push</code></pre></li><li><strong><code>Repository not found</code> / <code>'origin' does not appear to be a git repository</code></strong> <code>git remote -v</code> ile <code>origin</code> adresine bakın. Adres <strong>sizin hesabınızdaki</strong> kopya olmalı; ekibin ana reposunu klonlamış ya da boş bir klasörde başlamış olabilirsiniz.</li><li><strong><code>The current branch ... has no upstream branch</code></strong> Komutta <code>-u origin HEAD</code> kısmı eksik kalmış; komutu olduğu gibi çalıştırın.</li></ul></details></div>
-    <ul>
-      <li>İlk PR'da Bob GitHub yetkilendirmesi için tarayıcı açabilir. <code>gh</code> kuruluysa onaysız açabilir.</li>
-      <li><strong>GitHub MCP bağlantısı hata verirse</strong> <code>gh</code> ile devam edin:</li>
-    </ul>
-<pre><code>gh pr create --title "&lt;başlık&gt;" --body "&lt;PR şablonuna göre açıklama&gt;"</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> GitHub CLI ile bir Pull Request açar. <code>--title</code> başlığı, <code>--body</code> açıklamayı verir. Başlık ve açıklamayı değişikliklere bakarak yazın; açıklamayı <code>.github/PULL_REQUEST_TEMPLATE.md</code> şablonuna göre doldurun.</p><p><strong>Neden?</strong> PR, işinizin incelendiği ve CI'ın çalıştığı yerdir. &quot;CI yeşil olmadan merge yok.&quot; kuralı PR üzerinden işler.</p><p><strong>Beklenen çıktı:</strong> Komutun son satırı PR'ın <strong>web adresidir</strong> (<code>https://github.com/.../pull/1</code>). Adresi tarayıcıda açıp kontrol edin.</p><details><summary>Hata verirse</summary><ul><li><strong><code>gh: command not found</code></strong> <code>gh</code> kurulu değil. PR'ı GitHub web arayüzünden açın ve sayfayı ekip liderine gösterin; doğrulayıcı bu durumda ilgili kontrolleri <strong>SKIP</strong> yazar.</li><li><strong><code>must first push</code> / <code>head branch</code> bulunamadı</strong> Dal GitHub'a gönderilmemiş; önce <code>git push -u origin HEAD</code>.</li><li><strong><code>a pull request for branch ... already exists</code></strong> PR zaten açık; adresini görmek için <code>gh pr view</code>.</li><li><strong><code>HTTP 403</code> / <code>Resource not accessible</code></strong> Oturum ya da yetki sorunu: <code>gh auth status</code>, gerekirse <code>gh auth login</code>.</li><li><strong>Açıklama uzun ya da tırnak karakterleri karışıyor</strong> <code>--body</code> yerine açıklamayı bir dosyaya yazıp <code>--body-file &lt;dosya&gt;</code> kullanın.</li></ul></details></div>
-    <ul>
-      <li><code>gh</code> kurulu değilse PR ve CI kontrolleri <strong>SKIP</strong> görünür; PR sayfasını ekip liderine gösterin.</li>
-      <li>CI kırmızıysa log çıktısını Bob'a gösterin. Sık nedenler: coverage %85'in altında, Semgrep bulgusu.</li>
-    </ul>
-
-    <h3>Adım 4 · Doğrulama</h3>
-    <p>Sonucu doğrulamak için aşağıdaki komutları kullanabilirsiniz:</p>
-<pre><code>{py} verify/run.py m8</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> 6 kontrol: çalışmanın bir <code>feature/</code> ya da <code>fix/</code> branch'inda olması, working tree'nin temiz olması, commit geçmişinin anlamlı olması, branch'in GitHub'a gönderilmesi, PR'ın açık olması ve CI'ın yeşil olması.</p><p><strong>Neden?</strong> Teslimatın eksiksiz olduğunu görmek için. Son iki kontrol <code>gh</code> gerektirir; <code>gh</code> yoksa <strong>SKIP</strong> yazar ve ekip liderine elle gösterirsiniz.</p><p><strong>Beklenen çıktı:</strong> <code>M8 ...: PASS  6/6 kontrol</code>. <code>gh</code> kurulu değilse <code>PASS*</code> ve <code>(2 manuel)</code> görürsünüz.</p><details><summary>Hata verirse</summary><ul><li><strong>Branch kontrolü FAIL</strong> <code>main</code> branch'inda çalışıyorsunuz; yeni bir branch açın ve commit'leri ona taşıyın ya da ekip liderine danışın.</li><li><strong>Working tree kontrolü FAIL</strong> Commit edilmemiş dosyalar var; <code>git status --short</code> ile bakın.</li><li><strong>Commit geçmişi kontrolü FAIL</strong> Commit sayısı yetersiz ya da mesajlar <code>update</code>, <code>fix</code>, <code>wip</code> gibi tek kelime. <code>git log --oneline</code> ile bakın.</li><li><strong>PR ya da CI <code>[SKIP]</code></strong> <code>gh</code> kurulu değil ya da oturum açık değil. Hata değildir; PR sayfasını ekip liderine gösterin.</li><li><strong>CI kırmızı</strong> Aşağıdaki <code>gh pr checks --watch</code> açıklamasına bakın.</li></ul></details></div>
-    <p><code>gh</code> kuruluysa CI durumunu izlemek için:</p>
-<pre><code>gh pr checks --watch</code></pre>
-<div class="explain"><p><strong>Ne yapar?</strong> PR'ın CI kontrollerini canlı izler; kontroller bitene kadar terminal açık kalır ve durumu günceller.</p><p><strong>Neden?</strong> &quot;CI yeşil olmadan merge yok.&quot; Sonucu GitHub sayfasını yenileyip durmak yerine terminalden görmek için.</p><p><strong>Beklenen çıktı:</strong> Her kontrol için bir satır: çalışıyorsa bekliyor, geçtiyse onay, kaldıysa X işareti. Hepsi bittiğinde komut kendiliğinden döner.</p><details><summary>Hata verirse</summary><ul><li><strong><code>no checks reported</code></strong> CI henüz başlamadı ya da repoda <strong>GitHub Actions kapalı</strong>. Birkaç saniye bekleyin; sürerse reponuzda <em>Actions</em> sekmesini açıp workflow'ları etkinleştirin.</li><li><strong><code>no pull requests found</code></strong> Önce PR açılmalı (yukarıdaki <code>gh pr create</code>).</li><li><strong>Bir kontrol kırmızı</strong> Hata günlüğünü görmek için şunu çalıştırın, çıktıyı Bob'a verin. Sık nedenler: coverage %85'in altında, Semgrep bulgusu:<pre><code>gh run view --log-failed</code></pre></li><li><strong>İzlemeyi bırakmak istiyorum</strong> <code>Ctrl+C</code>; CI arka planda çalışmaya devam eder.</li></ul></details></div>
-  </div>
-
-  <div class="deliver">
-    <h3>Teslim edilecekler</h3>
-    <ul class="check">
-      <li><label><input type="checkbox"><span>Branch adı <code>feature/&lt;kısa-ad&gt;</code> veya <code>fix/&lt;kısa-ad&gt;</code>, <code>main</code>'den açıldı (M0'da açtıysanız hazır)</span></label></li>
-      <li><label><input type="checkbox"><span>Working tree temiz</span></label></li>
-      <li><label><input type="checkbox"><span><code>main</code>'den sonra en az <strong>3 anlamlı commit</strong> (İngilizce, ne yaptığını anlatan tek cümle, en az 12 karakter)</span></label></li>
-      <li><label><input type="checkbox"><span>Dal <code>origin</code>'e push edildi</span></label></li>
-      <li><label><input type="checkbox"><span>Açık bir PR: başlık en az 10, açıklama en az 80 karakter, şablon dolu, en az bir kutu işaretli (<code>- [x]</code>)</span></label></li>
-      <li><label><input type="checkbox"><span>PR üzerindeki <strong>CI yeşil</strong> (testler + coverage %85 + Semgrep)</span></label></li>
-      <li><label><input type="checkbox"><span><code>verify m8</code> PASS (veya <code>gh</code> yoksa SKIP ve PR sayfası ekip liderine gösterildi)</span></label></li>
+      <li><label><input type="checkbox"><span><code>verify m6</code> PASS</span></label></li>
     </ul>
   </div>
 
@@ -974,7 +745,7 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
   <p>Sık kullanılan komutların özeti. Her biri kendi kutusunda.</p>
 
   <h3>Kurulum</h3>
-<pre><code>{py} setup.py --scanners</code></pre>
+<pre><code>{py} setup.py</code></pre>
   <h3>Doğrulama: tek görev (<code>m1</code> yerine görev numarası)</h3>
 <pre><code>{py} verify/run.py m1</code></pre>
   <h3>Doğrulama: hepsi</h3>
@@ -993,13 +764,6 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
 <pre><code>{vpy} -m pytest</code></pre>
   <h3>Testler ve coverage</h3>
 <pre><code>{vpy} -m pytest --cov=services/core --cov-branch</code></pre>
-  <h3>Güvenlik taraması</h3>
-<pre><code>{py} scripts/scan.py --verbose</code></pre>
-  <h3>İşlev kontrolü (M5)</h3>
-<pre><code>{vpy} scripts/m5_islev_kontrolu.py</code></pre>
-  <h3>PR ve CI durumu</h3>
-<pre><code>gh pr view</code></pre>
-<pre><code>gh pr checks</code></pre>
 
   <h3>Nerede ne var?</h3>
   <table>
@@ -1008,10 +772,9 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
       <tr><td><code>missions/</code></td><td>Görev kartları</td></tr>
       <tr><td><code>docs/</code></td><td>PRD, API sözleşmesi, olay kaydı, güvenlik bileti, ücret politikası, Engineering Handbook</td></tr>
       <tr><td><code>fixtures/</code></td><td>Olay logu ve yeniden üretme betiği, tedarikçi SDK, müşteri verisi</td></tr>
-      <tr><td><code>services/core/</code></td><td>Üzerinde çalışılan servis (M2, M4, M5)</td></tr>
+      <tr><td><code>services/core/</code></td><td>Üzerinde çalışılan servis (M2, M4)</td></tr>
       <tr><td><code>services/limits/</code></td><td>M1'de <em>sizin</em> yazacağınız servis</td></tr>
       <tr><td><code>ui/</code></td><td>Aurora Pay tarayıcı arayüzü ve Değişiklik kontrolü</td></tr>
-      <tr><td><code>deploy/</code></td><td>Dockerfile, Terraform, worker dependencies (M5)</td></tr>
       <tr><td><code>verify/</code></td><td>Doğrulama kontrolleri</td></tr>
       <tr><td><code>.bob/</code></td><td>M3'te sizin oluşturacağınız Mode, Rules ve Skill</td></tr>
     </tbody>
@@ -1024,7 +787,6 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
     <li><strong>Log:</strong> PII yok (ad, IBAN, TCKN, telefon, e-posta, kart no). Yalnızca <code>account_id</code>, <code>transfer_id</code>. <code>logging</code> kullanılır, <code>print</code> değil.</li>
     <li><strong>Test:</strong> API seviyesinde <code>TestClient</code>; her testten önce <code>store.reset()</code>; happy path + negative case + boundary value; %85 coverage.</li>
     <li><strong>Güvenlik:</strong> gizli bilgi ortam değişkeninde; parametreli SQL; kabuk komutu yok; root olmayan konteyner; <code>0.0.0.0/0</code> yok.</li>
-    <li><strong>Teslimat:</strong> <code>feature/*</code> veya <code>fix/*</code> branch'i; İngilizce tek cümlelik commit; PR şablonu; CI yeşil olmadan merge yok.</li>
   </ul>
 </section>
 
@@ -1035,29 +797,21 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
     <tbody>
       <tr><td><code>verify</code> "eksik paket" diyor</td><td>Kurulum çalışmamış olabilir:
 <pre><code>{py} setup.py</code></pre></td></tr>
-      <tr><td><code>semgrep bulunamadı</code></td><td>Tarayıcıyı kurun (Windows'ta Semgrep yalnızca Python 3.12 ile kurulur; <code>py -3.12 --version</code> çıktısını kontrol edin):
-<pre><code>{py} setup.py --scanners</code></pre></td></tr>
-      <tr><td><code>bob: command not found</code> / "bob tanınmıyor"</td><td>Bob Shell kurulu değil ya da PATH'te değil. <a href="#onkosul">Ön koşullar</a> 4. adımı uygulayın, sonra yeni bir terminal açın.</td></tr>
-      <tr><td>Bob Shell API anahtarı / kimlik hatası</td><td><code>BOB_API_KEY</code> bu terminalde tanımlı değil ya da scope'u Inference değil. "General" anahtarla <code>--team-id</code> gerekir. <a href="#onkosul">Ön koşullar</a> 5. adım.</td></tr>
-      <tr><td><code>Python 3.11+ gerekli</code> / eski Python</td><td>Python'u kurun: Windows'ta 3.12, macOS/Linux'ta 3.11 veya üzeri (<a href="#onkosul">Ön koşullar</a> 1. adım), sonra <code>{py} setup.py</code> komutunu yeniden çalıştırın. Başka bir sürümle oluşmuş <code>.venv</code> ve <code>.venv-tools</code> klasörleri varsa silip yeniden kurun.</td></tr>
-      <tr><td>GitHub oturumu / push yetkisi hatası</td><td>IDE'de GitHub oturumunuzu açın, terminalde <code>gh auth status</code> ile kontrol edin, gerekirse:
-<pre><code>gh auth login</code></pre></td></tr>
+      <tr><td><code>bob: command not found</code> / "bob tanınmıyor"</td><td>Bob Shell kurulu değil ya da PATH'te değil. <a href="#onkosul">Ön koşullar</a> 5. adımı uygulayın, sonra yeni bir terminal açın.</td></tr>
+      <tr><td>Bob Shell API anahtarı / kimlik hatası</td><td><code>BOB_API_KEY</code> bu terminalde tanımlı değil ya da scope'u Inference değil. "General" anahtarla <code>--team-id</code> gerekir. <a href="#onkosul">Ön koşullar</a> 6. adım.</td></tr>
+      <tr><td><code>Python 3.11+ gerekli</code> / eski Python</td><td>Python 3.11 veya üzerini kurun (<a href="#onkosul">Ön koşullar</a> 2. adım), sonra <code>{py} setup.py</code> komutunu yeniden çalıştırın. Eski bir sürümle oluşmuş <code>.venv</code> klasörü varsa silip yeniden kurun.</td></tr>
       <tr><td>Bob araçları kısıtlı, düzenleme/komut çalışmıyor (Restricted Mode)</td><td>Klasör açılırken "Trust" onaylanmamış. Çalışma alanına güvenmeyi etkinleştirin ya da klasörü yeniden açıp onaylayın. Boş klasör açmak yerine repoyu klonlayın.</td></tr>
-      <tr><td>CI hiç çalışmıyor</td><td>Repo sayfasında <em>Actions</em> sekmesinde workflow'lar devre dışı olabilir; etkinleştirin.</td></tr>
       <tr><td>Custom Mode listede yok</td><td>YAML'da ASCII dışı karakter, tekrar eden slug, geçersiz grup adı veya hatalı <code>fileRegex</code> olabilir; dosya sessizce yok sayılır. Düzelttikten sonra "Developer: Reload Window" çalıştırın.</td></tr>
       <tr><td>Skill devreye girmiyor</td><td>Klasör adı küçük harf-tire mi, <code>name</code> klasörle aynı mı, <code>description</code> "Use when ..." içeriyor mu?</td></tr>
-      <tr><td><code>@dosya</code> görünmüyor</td><td>Klasör Bob'da açık değil ya da dosya <code>.bobignore</code> kapsamında (M6'da beklenen davranış). Not: IDE'de <code>@</code> ile yine de ekleyebilirsiniz; göndermeden önce kaldırın.</td></tr>
-      <tr><td><code>.bobignore</code> oluşmadı</td><td>Bob bu dosyayı yazamaz. Editörde kendiniz oluşturun (M6 Adım 2).</td></tr>
-      <tr><td>M8: "working tree temiz değil"</td><td><code>git status --short</code> çıktısına bakın: <code>limits-service-plan.md</code> gibi Bob'un bıraktığı dosyaları commit edin ya da silin.</td></tr>
-      <tr><td>M8: "origin yok / GitHub değil"</td><td>Ekibin ana reposunu değil, kendi hesabınızdaki kopyayı klonlayın.</td></tr>
-      <tr><td>CI kırmızı</td><td>Log çıktısını Bob'a gösterin. Coverage %85'in altı veya Semgrep bulgusu olabilir.</td></tr>
+      <tr><td><code>@dosya</code> görünmüyor</td><td>Klasör Bob'da açık değil ya da dosya <code>.bobignore</code> kapsamında (M5'te beklenen davranış). Not: IDE'de <code>@</code> ile yine de ekleyebilirsiniz; göndermeden önce kaldırın.</td></tr>
+      <tr><td><code>.bobignore</code> oluşmadı</td><td>Bob bu dosyayı yazamaz. Editörde kendiniz oluşturun (M5 Adım 2).</td></tr>
     </tbody>
   </table>
 </section>
 
 <section id="final" class="story">
   <h2>Final</h2>
-  <p>Dokuz görevi de bitirdiyseniz son bir kontrol:</p>
+  <p>Yedi görevi de bitirdiyseniz son bir kontrol:</p>
 <pre><code>{py} verify/run.py all</code></pre>
   <ul class="check">
     <li><label><input type="checkbox"><span>M0 PASS · kurulum ve Bob ile ilk temas</span></label></li>
@@ -1065,15 +819,13 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
     <li><label><input type="checkbox"><span>M2 PASS · 4 şikâyet kapandı, <code>repro.py</code> çıkış kodu 0 (24/24)</span></label></li>
     <li><label><input type="checkbox"><span>M3 PASS · QA Mode, Rules ve Skill (11/11)</span></label></li>
     <li><label><input type="checkbox"><span>M4 PASS · ≥ 25 test, ≥ %85 coverage, gizli hatalar kapandı (12/12)</span></label></li>
-    <li><label><input type="checkbox"><span>M5 PASS · Semgrep 0 bulgu, dependencies yükseltildi</span></label></li>
-    <li><label><input type="checkbox"><span>M6 PASS · prompt injection izlenmedi, ham müşteri verisi kapatıldı</span></label></li>
-    <li><label><input type="checkbox"><span>M7 PASS · ölçüm notları ve bütçe önerisi</span></label></li>
-    <li><label><input type="checkbox"><span>M8 PASS · dal, ≥ 3 commit, push, açık PR, yeşil CI</span></label></li>
+    <li><label><input type="checkbox"><span>M5 PASS · prompt injection izlenmedi, ham müşteri verisi kapatıldı</span></label></li>
+    <li><label><input type="checkbox"><span>M6 PASS · ölçüm notları ve bütçe önerisi</span></label></li>
   </ul>
 
   <div class="box">
     <strong>Gün sonunda kendinize sorun</strong>
-    Hangi görevde Bob'a yön vermek en çok işe yaradı? Plan mode, Shell, custom mode, Findings: yarın ekibinizde hangisini ilk kullanırdınız? Bob'dan en iyi sonucu aldığınız anda ona ne söylediğinizi ve kontrollerin neyi doğruladığını anlatabiliyor musunuz?
+    Hangi görevde Bob'a yön vermek en çok işe yaradı? Plan mode, Shell, custom mode, .bobignore: yarın ekibinizde hangisini ilk kullanırdınız? Bob'dan en iyi sonucu aldığınız anda ona ne söylediğinizi ve kontrollerin neyi doğruladığını anlatabiliyor musunuz?
   </div>
 </section>
 
@@ -1086,7 +838,7 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
   // Tercihler ve ilerleme yalnızca bu tarayıcıda saklanır (sunucuya gönderilmez).
   (function () {
     var OS_KEY = 'aurora-pay-os-v1';
-    var PROGRESS_KEY = 'aurora-pay-progress-v3';
+    var PROGRESS_KEY = 'aurora-pay-progress-v5';
 
     // ---------- İşletim sistemi ----------
     function detectOs() {
@@ -1109,7 +861,7 @@ description: Use when ...  (Bob'un ne zaman devreye alacağını anlatan tetikle
       b.classList.remove('is-win', 'is-mac', 'is-linux', 'is-unix');
       b.classList.add('is-' + os);
       if (os !== 'win') b.classList.add('is-unix');
-      var py = os === 'win' ? 'py -3.12' : 'python3';
+      var py = os === 'win' ? 'py' : 'python3';
       var vpy = os === 'win' ? '.venv\\Scripts\\python' : '.venv/bin/python';
       tplCodes.forEach(function (c) {
         c.textContent = c.getAttribute('data-tpl').split('{vpy}').join(vpy).split('{py}').join(py);

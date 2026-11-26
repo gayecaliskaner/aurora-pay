@@ -2,13 +2,12 @@
 """Aurora Pay Bobathon: tek seferlik kurulum (Windows, macOS ve Linux).
 
 Kullanım (repo kökünden):
-    python3 setup.py --scanners      macOS ve Linux
-    py setup.py --scanners           Windows
+    python3 setup.py      macOS ve Linux
+    py setup.py           Windows
 
 Ne yapar?
   1. Gereksinimleri kontrol eder (Python 3.11+, venv, pip, git, bob).
   2. .venv klasörüne uygulama ve test bağımlılıklarını kurar.
-  3. --scanners verilirse .venv-tools klasörüne Semgrep'i kurar (M5 için).
 
 Bu betik yalnızca Python standart kütüphanesini kullanır.
 """
@@ -50,7 +49,7 @@ def check_python():
     found = "%d.%d" % sys.version_info[:2]
     if sys.version_info[:2] < MIN_PYTHON:
         example = (
-            "C:\\yol\\python.exe setup.py --scanners" if IS_WINDOWS else "PYTHON=/yol/python3.12 ./setup.sh --scanners"
+            "C:\\yol\\python.exe setup.py" if IS_WINDOWS else "PYTHON=/yol/python3.12 ./setup.sh"
         )
         fail(
             "Python %d.%d veya üzeri gerekli, bulunan: %s.\n"
@@ -89,9 +88,7 @@ def check_tools():
     if os.environ.get("BOB_API_KEY"):
         say("[tamam] BOB_API_KEY tanımlı")
     else:
-        warnings.append("BOB_API_KEY tanımlı değil (M2 ve M7'deki 'bob run' komutları için gerekli). Kılavuzdaki ön hazırlık bölümüne bakın.")
-    if not shutil.which("gh"):
-        warnings.append("GitHub CLI (gh) bulunamadı. M8'de PR ve CI kontrolü için önerilir: https://cli.github.com/")
+        warnings.append("BOB_API_KEY tanımlı değil (M2 ve M6'daki 'bob run' komutları için gerekli). Kılavuzdaki ön hazırlık bölümüne bakın.")
     return warnings
 
 
@@ -110,10 +107,9 @@ def make_venv(name):
 
 
 def main():
-    scanners = "--scanners" in sys.argv[1:]
-    unknown = [a for a in sys.argv[1:] if a != "--scanners"]
+    unknown = sys.argv[1:]
     if unknown:
-        fail("Bilinmeyen seçenek: %s\nKullanım: %s setup.py [--scanners]" % (" ".join(unknown), PY_CMD))
+        fail("Bilinmeyen seçenek: %s\nKullanım: %s setup.py" % (" ".join(unknown), PY_CMD))
 
     say("Aurora Pay kurulumu: önce gereksinimler kontrol ediliyor")
     check_python()
@@ -126,21 +122,6 @@ def main():
     run([app_python, "-m", "pip", "install", "-q", "--upgrade", "pip"], "pip güncelleme")
     run([app_python, "-m", "pip", "install", "-q", "-r", "requirements-dev.txt"], "Bağımlılık kurulumu")
     say("[tamam] Uygulama ve test bağımlılıkları (.venv)")
-
-    if scanners:
-        # Semgrep kendi opentelemetry sürümlerini sabitler; uygulama ortamından ayrı tutulur.
-        tools_python = make_venv(".venv-tools")
-        run([tools_python, "-m", "pip", "install", "-q", "--upgrade", "pip"], "pip güncelleme (.venv-tools)")
-        result = subprocess.run([str(tools_python), "-m", "pip", "install", "-q", "semgrep"], cwd=str(ROOT))
-        if result.returncode == 0:
-            say("[tamam] Semgrep (.venv-tools)")
-        elif IS_WINDOWS:
-            warnings.append(
-                "Semgrep Windows'ta yerel olarak kurulamadı. M5'te taramayı WSL içinde çalıştırın "
-                "ya da eğitmene gösterin. GitHub'daki CI taramasını zaten yapar."
-            )
-        else:
-            fail("Semgrep kurulumu başarısız oldu. Yukarıdaki pip çıktısına bakın.")
 
     say("")
     if warnings:

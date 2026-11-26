@@ -1,4 +1,4 @@
-"""M7 - Bobcoin ve analytics: tuketimi olc, siniri ayarla, yorumla (reports/)."""
+"""M6 - Bobcoin ve analytics: tuketimi olc, siniri ayarla, yorumla (reports/)."""
 
 import json
 import re

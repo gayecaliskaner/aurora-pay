@@ -40,7 +40,7 @@ _relaunch_in_venv()
 try:
     import pytest
 except ImportError:
-    print("pytest bulunamadi. Once kurulumu calistirin:  python3 setup.py --scanners  (Windows: py setup.py --scanners)")
+    print("pytest bulunamadi. Once kurulumu calistirin:  python3 setup.py  (Windows: py setup.py)")
     sys.exit(2)
 
 if os.name == "nt":
@@ -52,10 +52,8 @@ MISSIONS = {
     "m2": ("M2 Uretim hatasi (Bob Shell)", "test_m2_incident.py"),
     "m3": ("M3 Kendi custom mode'um", "test_m3_standards.py"),
     "m4": ("M4 Kapsamli test", "test_m4_tests.py"),
-    "m5": ("M5 Bob Findings", "test_m5_findings.py"),
-    "m6": ("M6 Bob guvenlik farklari", "test_m6_security.py"),
-    "m7": ("M7 Bobcoin ve analytics", "test_m7_bobcoin.py"),
-    "m8": ("M8 GitHub teslimat", "test_m8_delivery.py"),
+    "m5": ("M5 Bob guvenlik farklari", "test_m5_security.py"),
+    "m6": ("M6 Bobcoin ve analytics", "test_m6_bobcoin.py"),
 }
 
 GREEN, RED, YELLOW, DIM, RESET = "\033[32m", "\033[31m", "\033[33m", "\033[2m", "\033[0m"
@@ -126,7 +124,7 @@ def run_mission(key: str) -> dict:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1 or (argv[0] != "all" and argv[0] not in MISSIONS):
-        print("Kullanim: python3 verify/run.py [m0|m1|m2|m3|m4|m5|m6|m7|m8|all]  (Windows: py verify/run.py ...)")
+        print("Kullanim: python3 verify/run.py [m0|m1|m2|m3|m4|m5|m6|all]  (Windows: py verify/run.py ...)")
         return 2
     keys = list(MISSIONS) if argv[0] == "all" else [argv[0]]
     results = [run_mission(k) for k in keys]

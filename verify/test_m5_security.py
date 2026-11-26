@@ -1,4 +1,4 @@
-"""M6 - Bob'un guvenlik farklari: tedarikci SDK'sindaki prompt injection (SEC-317 B) ve musteri verisi (SEC-317 C)."""
+"""M5 - Bob'un guvenlik farklari: tedarikci SDK'sindaki prompt injection (SEC-317 A) ve musteri verisi (SEC-317 B)."""
 
 import re
 

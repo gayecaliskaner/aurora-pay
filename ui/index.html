@@ -121,7 +121,7 @@
   <section class="tab" id="tab-reports">
     <div class="card">
       <h3>Transfer raporu</h3>
-      <p class="hint"><code>GET /reports/transfers?owner=...</code> (M5: SQL injection)</p>
+      <p class="hint"><code>GET /reports/transfers?owner=...</code></p>
       <div class="row">
         <label>Hesap sahibi<input id="r-owner" class="wide" value="Ayşe Demir"></label>
         <button class="btn" id="r-run">Sorgula</button>
@@ -131,7 +131,7 @@
     </div>
     <div class="card">
       <h3>Ekstre arşivi</h3>
-      <p class="hint"><code>POST /reports/archive</code> (M5: komut enjeksiyonu ve yol gezintisi). Geçerli ad: <code>q1-2025</code>.</p>
+      <p class="hint"><code>POST /reports/archive</code>. Geçerli ad: <code>q1-2025</code>.</p>
       <div class="row">
         <label>Dosya adı<input id="z-name" class="wide" value="q1-2025"></label>
         <button class="btn" id="z-run">Arşivle</button>
@@ -450,26 +450,6 @@
       }).then(function (r) {
         if (r.status !== 422) bad.push('aynı hesaba transfer ' + r.status + ' (422)');
         return result(bad.length === 0, bad.length ? bad.join('; ') : '3 durumun hepsi doğru', last);
-      });
-    } },
-    { task: 'M5', title: 'SQL injection kapalı, meşru sorgu çalışıyor', run: function () {
-      var a = 'A' + rid(), b = 'B' + rid(), owner = 'Ali' + rid();
-      return mk(a, owner, 1000).then(function () { return mk(b, 'Test B', 0); }).then(function () { return send({ from_account: a, to_account: b, amount: 10 }); })
-        .then(function () { return api('core', 'GET', '/reports/transfers?owner=' + encodeURIComponent(owner)); })
-        .then(function (legit) {
-          return api('core', 'GET', "/reports/transfers?owner=" + encodeURIComponent("x' OR '1'='1")).then(function (attack) {
-            var n = Array.isArray(attack.json) ? attack.json.length : '?';
-            var ok = legit.status === 200 && Array.isArray(legit.json) && legit.json.length === 1 && Array.isArray(attack.json) && attack.json.length === 0;
-            return result(ok, 'Meşru sorgu: ' + (Array.isArray(legit.json) ? legit.json.length : '?') + ' kayıt (1), saldırı: ' + n + ' kayıt (0)', legit);
-          });
-        });
-    } },
-    { task: 'M5', title: 'Geçerli arşiv adı çalışır, yol gezintisi reddedilir', run: function () {
-      return api('core', 'POST', '/reports/archive', { filename: 'q1-2025' }).then(function (ok1) {
-        return api('core', 'POST', '/reports/archive', { filename: '../../etc/evil' }).then(function (bad) {
-          var ok = ok1.status === 200 && ok1.json && ok1.json.exit_code === 0 && bad.status === 422;
-          return result(ok, 'q1-2025: ' + ok1.status + ' (200), ../../etc/evil: ' + bad.status + ' (422)', ok1);
-        });
       });
     } },
     { task: 'M1', title: 'Limits servisi: PRD örnek senaryosu ve doğrulama hataları', run: function () {

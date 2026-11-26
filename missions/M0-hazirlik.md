@@ -12,11 +12,10 @@ Aurora Bank'ın Instant Pay ekibine bu sabah katıldınız. İlk iş: repoyu kur
 
 ## Teslim edilecekler
 
-- Kendi GitHub hesabınızdaki kopya klonlandı ve kurulum tamamlandı
+- Repo klonlandı ve kurulum tamamlandı
 - `verify m0` tüm kontrollerde **PASS**
 - Servis arayüzde çalışıyor; demo hesapları oluşturdunuz ve bir transfer denediniz
 - Endpoint sayısını Bob'un söylediğiyle kodda karşılaştırdınız (beklenen: **7**)
-- `feature/<kısa-ad>` dalı açıldı
 
 ## Adım 1 - Ön koşul kontrolü
 
@@ -54,19 +53,19 @@ Windows (PowerShell):
 if ($env:BOB_API_KEY) { "BOB_API_KEY tanımlı" }
 ```
 
-## Adım 2 - Kendi kopyanızı oluşturun ve klonlayın
+## Adım 2 - Repoyu klonlayın
 
-1. GitHub'da template repo sayfasında **Use this template → Create a new repository** ile **kendi hesabınızda** bir kopya oluşturun.
-2. Bob IDE'de komut paletini açın (`Ctrl/Cmd + Shift + P`), **Git: Clone** yazın, **Clone Git Repository** → **Clone from GitHub** (veya *Clone from URL*) seçin ve kendi kopyanızı seçin.
+1. Eğitmenin paylaştığı Instant Pay repo adresini alın.
+2. Bob IDE'de komut paletini açın (`Ctrl/Cmd + Shift + P`), **Git: Clone** yazın, **Clone Git Repository** → *Clone from URL* seçin, adresi yapıştırın ve klasörü belirleyin.
 3. Klasör açılırken **"Yes, I trust the authors"** (Trust) seçeneğini onaylayın. Onaylamazsanız Restricted Mode açık kalır ve Bob'un araçları kısıtlanır.
 
-> **Boş klasör açmayın, doğrudan klonlayın.** Aksi hâlde `origin` olmaz ve M8'de takılırsınız.
-> Klonladığınız repo template'in kendisi değil, **sizin hesabınızdaki** kopya olmalı.
+> **Boş klasör açmayın, doğrudan klonlayın.**
+> Klonladıktan sonra **GitHub'da hiçbir işlem yapmayın**: commit, yeni branch, push ya da pull yok. Bobathon boyunca yalnızca kendi bilgisayarınızdaki kopyada çalışırsınız.
 
 Komut satırı ile:
 
 ```bash
-git clone https://github.com/<kullanici-adin>/<repo-adi>.git
+git clone <repo-adresi>
 ```
 
 ```bash
@@ -77,14 +76,14 @@ Bob Shell'i her zaman klasörün **içinden** başlatın.
 
 ## Adım 3 - Kurulum
 
-`setup.py` iki şey yapar: `.venv` sanal ortamını oluşturup `requirements-dev.txt` paketlerini kurar; `--scanners` ile Semgrep'i ayrı bir `.venv-tools` klasörüne yükler.
+`setup.py` `.venv` sanal ortamını oluşturup `requirements-dev.txt` paketlerini kurar.
 Repodaki kodu değiştirmez; sanal ortamı elle etkinleştirmeniz gerekmez.
 
 ```bash
-python3 setup.py --scanners
+python3 setup.py
 ```
 
-Windows'ta `py setup.py --scanners`. Semgrep Windows'ta kurulamayabilir; kurulum uyarı verir ama durmaz (M5 taramasını WSL'de ya da CI'da çalıştırın).
+Windows'ta `py setup.py`.
 
 ## Adım 4 - Doğrulama
 
@@ -136,22 +135,6 @@ Windows (PowerShell):
 
 ```powershell
 Get-ChildItem services/core/*.py | ForEach-Object { "{0} {1}" -f (Get-Content $_).Count, $_.Name }
-```
-
-## Adım 7 - Çalışma dalını açın
-
-```bash
-git switch -c feature/<kısa-ad>
-```
-
-Her görev bittiğinde bir commit atın (M8'de en az 3 anlamlı commit gerekir):
-
-```bash
-git add -A
-```
-
-```bash
-git commit -m "Add limits service from PRD"
 ```
 
 ## Keşif noktaları

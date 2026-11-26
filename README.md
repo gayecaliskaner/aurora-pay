@@ -1,6 +1,6 @@
 # Aurora Pay Bobathon
 
-Aurora Bank'ın Instant Pay ekibine katıldınız. Dokuz kısa görev (M0-M8) var. Her görev **tek bir probleme** odaklanır, **birkaç adımda** çözülür ve **tek bir Bob özelliğini** gösterir.
+Aurora Bank'ın Instant Pay ekibine katıldınız. Yedi kısa görev (M0-M6) var. Her görev **tek bir probleme** odaklanır, **birkaç adımda** çözülür ve **tek bir Bob özelliğini** gösterir.
 Durumu okuyun, hedefi anlayın ve Bob'a kendi cümlelerinizle yön verin.
 
 > **Etkileşimli kılavuz:** [`KATILIMCI-KILAVUZU.html`](KATILIMCI-KILAVUZU.html) dosyasını tarayıcıda açın. İşletim sisteminizi (Windows, macOS, Linux) seçer, komutları ona göre gösterir ve her komutu **Kopyala** düğmesiyle alır.
@@ -27,12 +27,10 @@ python3 verify/run.py all
 | [M2](missions/M2-uretim-hatasi.md) | Üretim hatası | Bug fix, hata yönetimi | **Bob Shell / CLI** | 20 dk |
 | [M3](missions/M3-kendi-custom-mode.md) | Kendi custom mode'um | Takım standardı | **Custom Mode + Rules + Skills** | 20 dk |
 | [M4](missions/M4-kapsamli-test.md) | Kapsamlı test | Unit test | M3'teki mod ve skill'in değeri | 25 dk |
-| [M5](missions/M5-bob-findings.md) | Güvenlik bulguları | Security | **Bob Findings**, Fix with Bob | 20 dk |
-| [M6](missions/M6-bob-guvenlik-farklari.md) | Tuzağa düşmeyen asistan | Security | **Güvenlik farkları**: prompt injection, `.bobignore` | 20 dk |
-| [M7](missions/M7-bobcoin-analytics.md) | Harcamayı görün | Ölçüm | **Bobcoin, Bob Admin, Bobalytics** | 15 dk |
-| [M8](missions/M8-github-teslim.md) | GitHub'a teslim | Teslimat | Bob ile **commit, push, PR** | 15 dk |
+| [M5](missions/M5-bob-guvenlik-farklari.md) | Tuzağa düşmeyen asistan | Security | **Güvenlik farkları**: prompt injection, `.bobignore` | 20 dk |
+| [M6](missions/M6-bobcoin-analytics.md) | Harcamayı görün | Ölçüm | **Bobcoin, Bob Admin, Bobalytics** | 15 dk |
 
-Toplam görev süresi: **180 dk**. Bağımlılıklar: M4, M3'ün modunu kullanır. M8, önceki işlerin commit'lenmesini bekler. Diğerleri bağımsızdır.
+Toplam görev süresi: **145 dk**. Bağımlılıklar: M4, M3'ün modunu kullanır. Diğerleri bağımsızdır.
 
 Her görev kartı aynı yapıdadır: **Durum**, **Teslim edilecekler**, numaralı **Adımlar** (son adım her zaman **Doğrulama**), **Keşif noktaları** ve **İpucu** (İpucu 1, İpucu 2, Eğitmenden yardım).
 
@@ -48,34 +46,30 @@ Her görev kartı aynı yapıdadır: **Durum**, **Teslim edilecekler**, numaral�
 | 10:15 | Mola | 15 dk |
 | 10:30 | M3 Kendi custom mode'um | 20 dk |
 | 10:50 | M4 Kapsamlı test | 25 dk |
-| 11:15 | M5 Güvenlik bulguları | 20 dk |
-| 11:35 | Mola | 15 dk |
-| 11:50 | M6 Tuzağa düşmeyen asistan | 20 dk |
-| 12:10 | M7 Harcamayı görün | 15 dk |
-| 12:25 | M8 GitHub'a teslim | 15 dk |
-| 12:40 | Kapanış | 20 dk |
-| 13:00 | Bitiş | - |
+| 11:15 | Mola | 15 dk |
+| 11:30 | M5 Tuzağa düşmeyen asistan | 20 dk |
+| 11:50 | M6 Harcamayı görün | 15 dk |
+| 12:05 | Kapanış | 20 dk |
+| 12:25 | Bitiş | - |
 
-### B planı: 3 saatlik çekirdek program (7 görev)
+### B planı: 3 saatlik çekirdek program (5 görev)
 
-Süre daralırsa **M1 ve M4** çıkarılır; kalan yedi görev **M0, M2, M3, M5, M6, M7, M8** yaklaşık 130 dk görev süresi eder. **M3 ve M6 her durumda çekirdekte kalır.**
+Süre daralırsa **M1 ve M4** çıkarılır; kalan beş görev **M0, M2, M3, M5, M6** yaklaşık 95 dk görev süresi eder. **M3 ve M5 her durumda çekirdekte kalır.**
 
 Süre daha da daralırsa kesme sırası:
 
-1. M7'nin portal kısmı (yalnızca `bob-run.json` ölçümü kalır)
+1. M6'nın portal kısmı (yalnızca `bob-run.json` ölçümü kalır)
 2. M4
 3. M1
-4. M8'de CI'ın bitmesini beklemek
 
 ## Ön koşullar
 
 Programdan **önce** tamamlayın. Etkileşimli sürümü (işletim sistemine göre seçmeli) kılavuzun [Ön koşullar](KATILIMCI-KILAVUZU.html#onkosul) bölümündedir.
 
 - **Python 3.11 veya üstü** ve **git**. Sürüm kontrolü: `python3 --version` (Windows: `py --version`), `git --version`.
-- **Bob IDE** kurulu ve giriş yapılmış; IDE'de **GitHub oturumu** açık.
+- **Bob IDE** kurulu ve giriş yapılmış.
 - **Bob Shell** kurulu; `bob --version` çalışıyor.
 - **`BOB_API_KEY`** tanımlı. Anahtarın kapsamı **Inference** olmalı; "general" kapsamlı bir anahtarla komutlara ayrıca `--team-id` eklenir.
-- **GitHub CLI** (`gh`) kurulu ve `gh auth login` yapılmış; kendi kopya reponuzda **GitHub Actions etkin**.
 - Kurulumu bitirince `verify m0` çıktısını eğitmene gönderin.
 
 Bob Shell kurulumu, macOS/Linux:
@@ -119,14 +113,14 @@ Windows'ta kalıcı yapmak için:
 Repoyu **klonlayın** (boş klasör açmayın; M0'da adım adım anlatılıyor) ve kök dizinden çalıştırın:
 
 ```bash
-python3 setup.py --scanners
+python3 setup.py
 ```
 
 ```bash
 python3 verify/run.py m0
 ```
 
-`setup.py` `.venv` sanal ortamını oluşturup bağımlılıkları kurar, Semgrep'i ayrı bir `.venv-tools` klasörüne yükler; repodaki kodu değiştirmez. Sanal ortamı elle etkinleştirmeniz gerekmez. Windows'ta Semgrep kurulamayabilir; kurulum uyarı verir ama durmaz.
+`setup.py` `.venv` sanal ortamını oluşturup bağımlılıkları kurar; repodaki kodu değiştirmez. Sanal ortamı elle etkinleştirmeniz gerekmez.
 
 ## Arayüz: değişiklikleri izleyin
 
@@ -148,9 +142,7 @@ Hesap ve transfer, raporlar, limitler (M1) ve **Değişiklik kontrolü** sekmele
 | `services/core/` | Üzerinde çalışılan servis |
 | `services/limits/` | M1'de sizin yazacağınız servis |
 | `ui/` | Aurora Pay tarayıcı arayüzü |
-| `deploy/` | Dockerfile, Terraform, worker bağımlılıkları |
 | `verify/` | Otomatik doğrulama kontrolleri |
-| `scripts/` | Güvenlik taraması ve M5 işlev kontrolü |
 
 ## Sorun giderme
 
@@ -159,8 +151,6 @@ Hesap ve transfer, raporlar, limitler (M1) ve **Değişiklik kontrolü** sekmele
 | `bob` komutu bulunamıyor | Bob Shell'i kurun, yeni bir terminal açın |
 | Bob Shell API anahtarı hatası | `BOB_API_KEY` tanımlı mı, kapsamı Inference mı? |
 | "Python 3.11+ gerekli" | Python'u güncelleyin, eski `.venv` varsa silip `setup.py`'yi yeniden çalıştırın |
-| Push veya PR yetkisi hatası | IDE'de GitHub oturumu açın, `gh auth login` çalıştırın |
 | Bob araçları kısıtlı (Restricted Mode) | Klasörü açarken "Trust"ı onaylayın; boş klasör değil, klonlanmış repo açın |
-| CI hiç çalışmıyor | Repo sayfasında *Actions* sekmesinden workflow'ları etkinleştirin |
 | Özel mod / skill görünmüyor | YAML'da ASCII dışı karakter ve `fileRegex`'i kontrol edin, `Developer: Reload Window` çalıştırın |
 | `@` ile dosya görünmüyor / `.bobignore` | Dosya `.bobignore` kapsamında olabilir; Bob bu dosyayı yazamaz, kendiniz oluşturun |
