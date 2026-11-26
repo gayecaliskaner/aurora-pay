@@ -1,0 +1,169 @@
+---
+name: aurora-prereq-setup
+description: Use when a participant wants to set up their machine for the Aurora Pay Bobathon — installing or updating Python 3.11+/3.12, Node.js 22.15+, git, GitHub CLI, Bob Shell, cloning the repo, running setup/M0 verification, and configuring BOB_API_KEY. Adapts to the participant's OS, privileges, existing versions and disk space instead of running a fixed script.
+---
+
+# Aurora Pay Bobathon — Adaptive Prerequisite Setup
+
+Instead of running a fixed install script, you discover the participant's environment, ask a few
+targeted questions, build a plan that fits **their** constraints, get approval, and then execute and
+verify it. Speak the participant's language (default: Turkish).
+
+## Target state (what "done" means)
+
+| Item | Requirement |
+|---|---|
+| Python | 3.11+ (3.12 preferred), able to create a `venv` |
+| Node.js | 22.15.0+ |
+| git | any recent version |
+| GitHub CLI (`gh`) | installed (login is done by the participant) |
+| Bob Shell (`bob`) | installed and on PATH |
+| Repo | `https://github.com/gayecaliskaner/aurora-bank-aurora-pay.git` cloned |
+| Project setup | `setup.sh --scanners` (macOS/Linux) or `setup.py --scanners` (Windows) succeeded |
+| M0 | `verify/run.py m0` passes using the repo's `.venv` |
+| UI | `http://127.0.0.1:8080` up and `http://127.0.0.1:8000/health` OK (bind to 127.0.0.1 only) |
+| `BOB_API_KEY` | available to the participant's shell (scope: Inference) — see Step 6 |
+
+## Hard rules
+
+- **Never ask the participant to paste `BOB_API_KEY` into the chat**, never print it, never write it to
+  a file in the repo, never put it in a command line argument, and never include it in logs.
+  Only check whether it is set (set/empty), never its value.
+- Run **read-only discovery first**. Make no change before the participant approves the plan.
+- Never use `sudo`/admin elevation unless the participant confirmed they have it and approved that step.
+- Never uninstall or overwrite anything without explicit confirmation of that specific item.
+- Download installers to a temp file, then run them (no `curl | bash`). Use only trusted sources:
+  OS package managers (Homebrew, apt, dnf, winget), `python.org`, `nodejs.org`, `cli.github.com`,
+  `git-scm.com`, `astral.sh` (uv), `bob.ibm.com`.
+- Prefer the latest stable, non-EOL versions. Do not disable TLS/certificate validation, even behind a proxy.
+- Do not stop at the first failure: record it, try the next fallback, and report remaining gaps at the end.
+
+## Step 1 — Discover the environment (read-only)
+
+Use `execute_command` to collect facts. Pick commands for the detected OS.
+
+- **OS / arch / shell**: `uname -sm`, `echo $SHELL` (macOS/Linux); `$PSVersionTable.PSVersion`, `[Environment]::OSVersion` (Windows).
+- **Linux distro**: `cat /etc/os-release`.
+- **Privileges**: `id -u`; `sudo -n true` (non-interactive check — a failure just means "needs password or no sudo");
+  Windows: `([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)`.
+- **Package managers present**: `brew`, `apt-get`, `dnf`, `winget`, `uv`, `pyenv`, `fnm`/`nvm`.
+- **Existing tools and versions** (and *where* they live, via `command -v` / `Get-Command`):
+  `python3`, `python3.12`, `python3.11`, `py -0p` (Windows), `node`, `git`, `gh`, `bob`.
+  Check Python can make a venv: `python3 -c "import venv, ensurepip"`.
+- **Disk space** on the install target and on the home/temp dir: `df -h ~ .` / `Get-PSDrive`.
+  Warn if only a few GB are free.
+- **Network**: reachability of `github.com`, `bob.ibm.com`, and the package source; note proxy variables
+  (`HTTPS_PROXY`, etc.) if set.
+- **Existing project**: does `aurora-bank-aurora-pay/` already exist in the working dir? Is port 8080/8000 in use?
+- **BOB_API_KEY**: set or not (never the value): `[ -n "${BOB_API_KEY:-}" ] && echo set || echo unset`
+  / `if ($env:BOB_API_KEY) {'set'} else {'unset'}`.
+
+Summarize findings in a compact table: tool → found version/location → meets requirement (yes/no).
+
+## Step 2 — Ask the participant (only what you could not infer)
+
+Use `ask_followup_question`, **one question at a time**, with concrete suggested answers. Skip questions
+whose answers are already clear from Step 1. Typical questions:
+
+1. **Privilege / policy**: "Admin/sudo yetkiniz var mı, yoksa kurumsal cihaz kısıtlı mı?"
+   → determines *system-wide* vs *user-level (no admin)* installs.
+2. **Install scope** (when both are possible): system default location vs. under the user's home
+   (`~/.local`, `%LOCALAPPDATA%`). Recommend user-level if disk space on the system volume is tight or
+   admin is unavailable.
+3. **For each tool that exists but is too old or broken** — choose one:
+   - **Keep & install side by side** (safest; e.g. add Python 3.12 next to an old system Python)
+   - **Update in place** (only if it was installed by a package manager that supports it)
+   - **Remove & reinstall** (destructive: name exactly what would be removed and wait for a clear "yes")
+4. **Where to clone the repo** (default: current working directory).
+5. **Network constraints**: proxy / blocked domains, if Step 1 showed failures.
+
+## Step 3 — Build the plan
+
+Choose the install method per tool using this decision guide, then present the plan as a numbered
+list (tool, method, scope, exact command, expected side effects) and ask for approval with
+`ask_followup_question` (e.g. "Planı onaylıyor musunuz?" / "Değiştirmek istediğim bir şey var").
+
+**Python 3.11+ (3.12 preferred)**
+- macOS: `brew install python@3.12`. No brew and no admin → `uv python install 3.12` (user-level) or the python.org installer.
+- Debian/Ubuntu: `apt-get install python3 python3-venv python3-pip` (3.11+ only on Ubuntu 24.04+/Debian 12+);
+  older distro or no sudo → `uv python install 3.12` (installs under the user's home).
+- Fedora/RHEL: `dnf install python3.12`; no sudo → `uv`.
+- Windows: `winget install -e --id Python.Python.3.12 --scope user`; if winget is missing or blocked,
+  python.org installer for the current user only (`InstallAllUsers=0`, add to PATH). Or `uv`.
+- `uv` itself: install from `astral.sh` to a temp file, run it, user-level only.
+
+**Node.js 22.15+**
+- macOS: `brew install node`. Linux/Windows with admin: distro/winget package *if it satisfies 22.15+*
+  (distro packages are often too old — verify after install).
+- No admin or too-old distro package: user-level via `fnm`/`nvm`, or the official `nodejs.org`
+  tarball/zip extracted under the user's home with PATH updated.
+
+**git** — brew / apt / dnf / `winget install -e --id Git.Git`; no admin on Windows → portable Git from `git-scm.com`.
+macOS without brew: `xcode-select --install`.
+
+**GitHub CLI** — brew / dnf / apt (may need the official repo) / `winget install -e --id GitHub.cli`;
+no admin → release archive from `cli.github.com` extracted under the user's home.
+
+**Bob Shell** — requires Node 22.15+. macOS/Linux: download `https://bob.ibm.com/download/bobshell.sh`
+to a temp file and run it with `bash`. Windows: download `https://bob.ibm.com/download/bobshell.ps1`
+and run `powershell -ExecutionPolicy Bypass -File <file>`. Remove the temp file afterwards.
+
+**Repo + project setup**
+- `git clone https://github.com/gayecaliskaner/aurora-bank-aurora-pay.git aurora-bank-aurora-pay`
+  (if it already exists, `git pull --ff-only` after asking; do not delete it).
+- macOS/Linux: `cd aurora-bank-aurora-pay && PYTHON=<chosen python> ./setup.sh --scanners`
+- Windows: `<py -3.12 | chosen python> setup.py --scanners`
+- Windows note: Semgrep may not install locally; this is a warning, not a blocker (scans run in WSL / CI at M5).
+
+When a step needs PATH changes (user-level installs), plan how to make them persistent *and* how to make
+them visible in the current session.
+
+## Step 4 — Execute
+
+- Create a todo list with `update_todo_list` mirroring the approved plan; update it after each tool.
+- Run steps with `execute_command`; use `timeout_seconds` for slow installs and `background: true` for the UI server.
+- After **each** tool, re-run its version check from Step 1 before moving on. Refresh PATH in the
+  command (e.g. `eval "$(/opt/homebrew/bin/brew shellenv)"`, or re-read Machine/User PATH on Windows).
+- If a step fails: read the error, pick the next fallback from Step 3 (e.g. system package → user-level `uv`/tarball),
+  and tell the participant what changed. If no fallback remains, add it to the "manual follow-up" list with the official URL.
+- Start the UI bound to `127.0.0.1` only:
+  `cd aurora-bank-aurora-pay && nohup ./.venv/bin/python ui/server.py > "${TMPDIR:-/tmp}/aurora-ui.log" 2>&1 &`
+  (Windows: `Start-Process .venv\Scripts\python.exe ui\server.py -WindowStyle Hidden` with redirected logs).
+  Poll `http://127.0.0.1:8080/` and `http://127.0.0.1:8000/health` for up to ~60 s; on failure show the last 20 log lines.
+
+## Step 5 — Verify
+
+Run and report pass/fail for each, using the repo's venv Python for M0:
+
+- `python --version`, `node --version`, `git --version`, `gh --version`, `bob --version`
+- `./.venv/bin/python verify/run.py m0` (Windows: `.venv\Scripts\python.exe verify\run.py m0`)
+- UI + core health endpoints
+
+## Step 6 — BOB_API_KEY (participant-run, never via chat)
+
+Explain that Bob Shell reads `BOB_API_KEY` (scope: **Inference**) from the environment, and that the
+key must be entered by the participant **in their own terminal**, not in this conversation.
+Ask which option they want, then give the exact commands for their OS/shell to run themselves:
+
+1. **This terminal only (default, safest)**
+   - bash/zsh: `read -rs -p "BOB_API_KEY: " BOB_API_KEY && export BOB_API_KEY`
+   - PowerShell: `$env:BOB_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'BOB_API_KEY')).Password`
+2. **Persistent, without a plaintext file** (opt-in)
+   - macOS: store once with `security add-generic-password -a "$USER" -s BOB_API_KEY -w` (prompts for the value),
+     then add to `~/.zshrc`: `export BOB_API_KEY="$(security find-generic-password -a "$USER" -s BOB_API_KEY -w)"`
+   - Linux with libsecret: `secret-tool store --label=BOB_API_KEY service BOB_API_KEY`, load with `secret-tool lookup service BOB_API_KEY` in the profile.
+     No keyring available → fall back to option 1.
+   - Windows: keep it in the session (option 1), or store a DPAPI-protected value for the current user
+     (`Read-Host -AsSecureString | ConvertFrom-SecureString | Set-Content "$env:USERPROFILE\.bob_api_key"`) and load it in `$PROFILE`.
+     Warn that `setx`/user environment variables store the key in plaintext.
+3. **Rotation**: remind the participant to rotate/revoke the key after the event.
+
+After they confirm, verify only with the set/unset check from Step 1. Also remind them of `gh auth login`
+(interactive; the participant runs it themselves).
+
+## Step 7 — Final report
+
+Give a short summary: per-tool status (version, location, scope), repo path, UI URL, what was
+changed/removed, and a **manual follow-up list** (anything still missing, with official URLs,
+and a note to open a new terminal so PATH changes apply). Tell the participant that, if they hit an
+error they cannot resolve, they should send the command output (it never contains the key) to the trainer.
