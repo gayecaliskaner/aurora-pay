@@ -1,6 +1,6 @@
 ---
 name: aurora-prereq-setup
-description: Use when a participant wants to set up their machine for the Aurora Pay Bobathon — installing or updating Python 3.11+/3.12, Node.js 22.15+, git, GitHub CLI, Bob Shell, cloning the repo, running setup/M0 verification, and configuring BOB_API_KEY. Adapts to the participant's OS, privileges, existing versions and disk space instead of running a fixed script.
+description: Use when a participant wants to set up their machine for the Aurora Pay Bobathon — installing or updating Python 3.11+/3.12, Node.js 22.15+, git, GitHub CLI, Bob Shell, running setup/M0 verification, and configuring BOB_API_KEY. Adapts to the participant's OS, privileges, existing versions and disk space instead of running a fixed script.
 ---
 
 # Aurora Pay Bobathon — Adaptive Prerequisite Setup
@@ -18,8 +18,7 @@ verify it. Speak the participant's language (default: Turkish).
 | git | any recent version |
 | GitHub CLI (`gh`) | installed (login is done by the participant) |
 | Bob Shell (`bob`) | installed and on PATH |
-| Repo | `https://github.com/gayecaliskaner/aurora-bank-aurora-pay.git` cloned |
-| Project setup | `setup.sh --scanners` (macOS/Linux) or `setup.py --scanners` (Windows) succeeded |
+| Project setup | `setup.sh --scanners` (macOS/Linux) or `setup.py --scanners` (Windows) succeeded (repo is assumed to be already cloned) |
 | M0 | `verify/run.py m0` passes using the repo's `.venv` |
 | UI | `http://127.0.0.1:8080` up and `http://127.0.0.1:8000/health` OK (bind to 127.0.0.1 only) |
 | `BOB_API_KEY` | available to the participant's shell (scope: Inference) — see Step 6 |
@@ -54,7 +53,7 @@ Use `execute_command` to collect facts. Pick commands for the detected OS.
   Warn if only a few GB are free.
 - **Network**: reachability of `github.com`, `bob.ibm.com`, and the package source; note proxy variables
   (`HTTPS_PROXY`, etc.) if set.
-- **Existing project**: does `aurora-bank-aurora-pay/` already exist in the working dir? Is port 8080/8000 in use?
+- **Existing project**: locate the repo root (check current working dir and common parent dirs). Is port 8080/8000 in use?
 - **BOB_API_KEY**: set or not (never the value): `[ -n "${BOB_API_KEY:-}" ] && echo set || echo unset`
   / `if ($env:BOB_API_KEY) {'set'} else {'unset'}`.
 
@@ -74,8 +73,7 @@ whose answers are already clear from Step 1. Typical questions:
    - **Keep & install side by side** (safest; e.g. add Python 3.12 next to an old system Python)
    - **Update in place** (only if it was installed by a package manager that supports it)
    - **Remove & reinstall** (destructive: name exactly what would be removed and wait for a clear "yes")
-4. **Where to clone the repo** (default: current working directory).
-5. **Network constraints**: proxy / blocked domains, if Step 1 showed failures.
+4. **Network constraints**: proxy / blocked domains, if Step 1 showed failures.
 
 ## Step 3 — Build the plan
 
@@ -108,10 +106,9 @@ no admin → release archive from `cli.github.com` extracted under the user's ho
 to a temp file and run it with `bash`. Windows: download `https://bob.ibm.com/download/bobshell.ps1`
 and run `powershell -ExecutionPolicy Bypass -File <file>`. Remove the temp file afterwards.
 
-**Repo + project setup**
-- `git clone https://github.com/gayecaliskaner/aurora-bank-aurora-pay.git aurora-bank-aurora-pay`
-  (if it already exists, `git pull --ff-only` after asking; do not delete it).
-- macOS/Linux: `cd aurora-bank-aurora-pay && PYTHON=<chosen python> ./setup.sh --scanners`
+**Project setup** (repo is already cloned — do not clone or delete it)
+- Ask the participant where the repo root is if it was not found automatically in Step 1.
+- macOS/Linux: `cd <repo-root> && PYTHON=<chosen python> ./setup.sh --scanners`
 - Windows: `<py -3.12 | chosen python> setup.py --scanners`
 - Windows note: Semgrep may not install locally; this is a warning, not a blocker (scans run in WSL / CI at M5).
 
@@ -121,15 +118,58 @@ them visible in the current session.
 ## Step 4 — Execute
 
 - Create a todo list with `update_todo_list` mirroring the approved plan; update it after each tool.
-- Run steps with `execute_command`; use `timeout_seconds` for slow installs and `background: true` for the UI server.
+- Run steps with `execute_command`; use `timeout_seconds` for slow installs.
 - After **each** tool, re-run its version check from Step 1 before moving on. Refresh PATH in the
   command (e.g. `eval "$(/opt/homebrew/bin/brew shellenv)"`, or re-read Machine/User PATH on Windows).
 - If a step fails: read the error, pick the next fallback from Step 3 (e.g. system package → user-level `uv`/tarball),
   and tell the participant what changed. If no fallback remains, add it to the "manual follow-up" list with the official URL.
-- Start the UI bound to `127.0.0.1` only:
-  `cd aurora-bank-aurora-pay && nohup ./.venv/bin/python ui/server.py > "${TMPDIR:-/tmp}/aurora-ui.log" 2>&1 &`
-  (Windows: `Start-Process .venv\Scripts\python.exe ui\server.py -WindowStyle Hidden` with redirected logs).
-  Poll `http://127.0.0.1:8080/` and `http://127.0.0.1:8000/health` for up to ~60 s; on failure show the last 20 log lines.
+
+### Starting the UI server (THREE separate `execute_command` calls — never combine them)
+
+**NEVER run the server and its healthcheck in the same command.** A backgrounded process joined
+with `&&` or `;` to a long `sleep`/`curl` will block the shell and cause a CANCELED timeout.
+Always use three distinct calls:
+
+**Call 1 — kill any orphan on the target ports** (Linux/macOS):
+```bash
+fuser -k 8080/tcp 2>/dev/null || lsof -ti:8080 | xargs -r kill -9
+fuser -k 8000/tcp 2>/dev/null || lsof -ti:8000 | xargs -r kill -9
+```
+Windows (PowerShell):
+```powershell
+8080,8000 | ForEach-Object { Get-NetTCPConnection -LocalPort $_ -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force } }
+```
+
+**Call 2 — launch the server in the background, redirect logs, return immediately:**
+Linux/macOS — use `nohup ... &` and do **not** chain anything after the `&`:
+```bash
+cd <repo> && nohup ./.venv/bin/python ui/server.py > /tmp/aurora-ui.log 2>&1 &
+```
+Windows (PowerShell):
+```powershell
+New-Item -ItemType Directory -Force -Path logs | Out-Null
+Start-Process -FilePath ".venv\Scripts\python.exe" -ArgumentList "ui\server.py" `
+  -RedirectStandardOutput "logs\aurora-ui.log" -RedirectStandardError "logs\aurora-ui.err.log" `
+  -WindowStyle Hidden
+```
+
+**Call 3 — wait briefly, then verify readiness** (a completely separate `execute_command`):
+Linux/macOS:
+```bash
+sleep 5 \
+  && curl -s -o /dev/null -w "8080: %{http_code}\n" http://127.0.0.1:8080/ \
+  && curl -s -o /dev/null -w "8000/health: %{http_code}\n" http://127.0.0.1:8000/health \
+  || (echo "--- last 20 log lines ---"; tail -n 20 /tmp/aurora-ui.log)
+```
+Windows (PowerShell):
+```powershell
+Start-Sleep -Seconds 5
+Get-Content logs\aurora-ui.log, logs\aurora-ui.err.log -Tail 20 -ErrorAction SilentlyContinue
+curl -sSf http://127.0.0.1:8080/
+curl -sSf http://127.0.0.1:8000/health
+```
+If the healthcheck returns a non-2xx status or errors, show the last 20 log lines and report
+the failure; do not mark the UI step complete.
 
 ## Step 5 — Verify
 
