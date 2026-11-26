@@ -49,6 +49,11 @@ Use `execute_command` to collect facts. Pick commands for the detected OS.
 - **Existing tools and versions** (and *where* they live, via `command -v` / `Get-Command`):
   `python3`, `python3.12`, `python3.11`, `py -0p` (Windows), `node`, `git`, `gh`, `bob`.
   Check Python can make a venv: `python3 -c "import venv, ensurepip"`.
+  **Windows:** a tool may be installed but invisible to the current session. Always compare against the
+  persistent PATH (`[Environment]::GetEnvironmentVariable('Path','User')`/`'Machine'`) and look in the usual
+  non-PATH locations before declaring it missing: `%APPDATA%\npm\bob.cmd` (Bob Shell),
+  `%APPDATA%\uv\python\cpython-3.12-*\python.exe` (uv-installed Python; also read `.venv\pyvenv.cfg` →
+  `home =`), `%LOCALAPPDATA%\Programs\Python`. `py` (launcher) is absent for uv/user-level Pythons — that is normal.
 - **Disk space** on the install target and on the home/temp dir: `df -h ~ .` / `Get-PSDrive`.
   Warn if only a few GB are free.
 - **Network**: reachability of `github.com`, `bob.ibm.com`, and the package source; note proxy variables
@@ -111,9 +116,77 @@ and run `powershell -ExecutionPolicy Bypass -File <file>`. Remove the temp file 
 - macOS/Linux: `cd <repo-root> && PYTHON=<chosen python> ./setup.sh --scanners`
 - Windows: `<py -3.12 | chosen python> setup.py --scanners`
 - Windows note: Semgrep may not install locally; this is a warning, not a blocker (scans run in WSL / CI at M5).
+- Windows note: if Python was installed by `uv` (no winget/admin), add its folder to the **User** PATH so `python`
+  works in new terminals and the participant's `install-windows.ps1` detects it:
+  ```powershell
+  $d = (Get-ChildItem "$env:APPDATA\uv\python\cpython-3.12-*" -Directory | Select -First 1).FullName
+  $u = [Environment]::GetEnvironmentVariable('Path','User')
+  if (($u -split ';') -notcontains $d) { [Environment]::SetEnvironmentVariable('Path', ($u.TrimEnd(';') + ';' + $d), 'User') }
+  ```
+  (Prefer the version-agnostic `cpython-3.12-windows-x86_64-none` link folder; ask/confirm before editing PATH.)
 
 When a step needs PATH changes (user-level installs), plan how to make them persistent *and* how to make
 them visible in the current session.
+
+**Windows PATH gotcha (very common):** M0 `test_bob_cli_installed` (`shutil.which("bob")`) fails with
+"'bob' komutu PATH'te yok" when the terminal was opened *before* Bob Shell / Python was installed, even though
+the persistent User PATH is correct (`%APPDATA%\npm`). Fix: refresh the session PATH, then re-run M0:
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+bob --version; .venv\Scripts\python.exe verify\run.py m0
+```
+Terminals spawned by an IDE/Bob inherit that app's stale PATH; if refreshing does not help, tell the participant to
+fully close and reopen the app (or open a fresh PowerShell).
+
+**Participant says `python` / `py` / `bob` / `gh` "is not recognized" in THEIR terminal** — the agent's own
+checks passing proves nothing about the participant's terminal (the agent refreshes PATH inside its command).
+Diagnose and fix in this order, never telling the participant "it works" based only on the agent's shell:
+1. **Compare persistent vs. session PATH** (read-only). Report which expected dirs are in the registry but
+   missing from `$env:Path`:
+   ```powershell
+   $need = @("$env:APPDATA\npm", "$env:APPDATA\uv\python\cpython-3.12-windows-x86_64-none", "$env:LOCALAPPDATA\gh-cli\bin", "$env:LOCALAPPDATA\Programs\gh\bin")
+   $user = [Environment]::GetEnvironmentVariable('Path','User') -split ';'
+   $need | ForEach-Object { "{0,-70} registry={1} session={2}" -f $_, ($user -contains $_), (($env:Path -split ';') -contains $_) }
+   ```
+   - In registry **and** session → PATH is fine; the problem is something else (check the exe really exists there).
+   - In registry, **not** in session → stale terminal (go to 3).
+   - Not in registry → add it persistently (step 2).
+2. **Persist missing dirs** (idempotent; only dirs that exist; confirm with the participant first):
+   ```powershell
+   $u = [Environment]::GetEnvironmentVariable('Path','User')
+   foreach ($d in $need) { if ((Test-Path $d) -and (($u -split ';') -notcontains $d)) { $u = $u.TrimEnd(';') + ';' + $d } }
+   [Environment]::SetEnvironmentVariable('Path', $u, 'User')
+   ```
+   `SetEnvironmentVariable` broadcasts the change, but already-running apps (IDE, Bob, open terminals) keep
+   their old copy until they are fully restarted.
+3. **Stale terminal** — give the participant these options, simplest first:
+   - **a) Refresh this terminal only** (paste into the participant's own terminal):
+     ```powershell
+     $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+     ```
+   - **b) Fully quit and reopen the IDE/Bob app** (not just a new terminal tab — new tabs inherit the app's PATH).
+     If it is still stale after a restart, sign out/in of Windows or reboot.
+   - **c) Permanent safety net** — make every new PowerShell self-heal via `$PROFILE` (opt-in, ask first;
+     append once, do not duplicate):
+     ```powershell
+     New-Item -ItemType File -Force -Path $PROFILE | Out-Null
+     $line = '$env:Path = [Environment]::GetEnvironmentVariable(''Path'',''Machine'') + '';'' + [Environment]::GetEnvironmentVariable(''Path'',''User'')'
+     if (-not (Select-String -Path $PROFILE -SimpleMatch 'GetEnvironmentVariable(''Path'',''Machine'')' -Quiet)) { Add-Content $PROFILE "`n# Aurora: refresh PATH from registry`n$line" }
+     ```
+     If `$PROFILE` fails to load because of execution policy, `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+     (ask first; no admin needed).
+   - **d) `py` is "not recognized"** with a uv/user-level Python: the `py` launcher is simply not installed
+     (it only ships with the python.org installer). Add an alias to `$PROFILE` (opt-in, once):
+     ```powershell
+     if (-not (Select-String -Path $PROFILE -SimpleMatch 'Set-Alias py python' -Quiet)) { Add-Content $PROFILE "`n# Aurora: alias py -> python`nSet-Alias py python" }
+     ```
+     This works in PowerShell only (not in `cmd` or for scripts calling `py.exe`); `python` is the supported command.
+4. **Have the participant confirm in their own terminal** after the fix: `python --version; bob --version; gh --version`.
+   Only mark the PATH item done when they confirm, not when the agent's shell passes.
+
+Note: `install-windows.ps1` only finds Python via PATH
+(`python`/`py`) and without `winget` cannot install it; its "git veya Python eksik ... setup atlandi" warning is
+harmless when the repo/.venv already exist and M0 passes — do not ask the participant to reinstall Python for it.
 
 ## Step 4 — Execute
 
@@ -176,6 +249,9 @@ the failure; do not mark the UI step complete.
 Run and report pass/fail for each, using the repo's venv Python for M0:
 
 - `python --version`, `node --version`, `git --version`, `gh --version`, `bob --version`
+  (**Windows:** run these once with the session PATH *as-is*, without refreshing it. If a tool only works after
+  refreshing from the registry, the participant's terminal is stale. Report it as "PATH not visible yet" and use
+  the "is not recognized in THEIR terminal" procedure in Step 3. Never report PATH as OK based on a refreshed check.)
 - `./.venv/bin/python verify/run.py m0` (Windows: `.venv\Scripts\python.exe verify\run.py m0`)
 - UI + core health endpoints
 
