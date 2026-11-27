@@ -1,11 +1,33 @@
 """Aurora Core: account and transfer API."""
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from . import reports, service, store
 from .models import AccountCreate, ArchiveRequest, TransferRequest
+from .service import CoreError, serialise
 
 app = FastAPI(title="Aurora Core", version="0.1.0")
+
+
+def _error(code: str, message: str, status: int) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    return _error("VALIDATION_ERROR", str(exc.errors()[0].get("msg", "Validation error")), 422)
+
+
+@app.exception_handler(CoreError)
+async def core_error_handler(request: Request, exc: CoreError):
+    return _error(exc.code, exc.message, exc.http_status)
+
+
+@app.exception_handler(Exception)
+async def unexpected_error_handler(request: Request, exc: Exception):
+    return _error("INTERNAL_ERROR", "Beklenmeyen bir hata oluştu", 500)
 
 
 @app.get("/health")
@@ -22,8 +44,8 @@ def create_account(data: AccountCreate):
 def get_account(account_id: str):
     account = store.accounts.get(account_id)
     if account is None:
-        raise HTTPException(status_code=404, detail="Account not found")
-    return account
+        raise CoreError("ACCOUNT_NOT_FOUND", "Account not found", 404)
+    return serialise(account)
 
 
 @app.post("/transfers", status_code=201)
@@ -35,8 +57,8 @@ def create_transfer(req: TransferRequest, idempotency_key: str | None = Header(d
 def get_transfer(transfer_id: str):
     transfer = store.transfers.get(transfer_id)
     if transfer is None:
-        raise HTTPException(status_code=404, detail="Transfer not found")
-    return transfer
+        raise CoreError("TRANSFER_NOT_FOUND", "Transfer not found", 404)
+    return serialise(transfer)
 
 
 @app.get("/reports/transfers")
