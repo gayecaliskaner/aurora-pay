@@ -47,14 +47,18 @@ def find_transfers_by_owner(owner: str) -> list[dict]:
     return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
+_ROOT = Path(__file__).resolve().parents[2]
+
+
 def archive_statements(filename: str) -> int:
     """Archive reports/ into a .tgz file. filename must be alphanumeric+dash/underscore."""
     if not re.fullmatch(r"[a-zA-Z0-9_\-]+", filename):
         return 1
-    archive_dir = Path(config.ARCHIVE_DIR)
+    archive_dir = _ROOT / config.ARCHIVE_DIR
     archive_dir.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(
         ["tar", "czf", str(archive_dir / f"{filename}.tgz"), "reports/"],
+        cwd=str(_ROOT),
         check=False,
     )
     return result.returncode
